@@ -11,7 +11,8 @@
     "test:sf": "node scripts/test-sf.mjs",
     "test:sf-remote": "node scripts/test-sf-remote.mjs",
     "start:api": "node scripts/api-server.mjs",
-    "check:api": "node scripts/check-api.mjs"
+    "check:api": "node scripts/check-api.mjs",
+    "check:content": "node scripts/check-content.mjs"
   },
   "keywords": [],
   "author": "",

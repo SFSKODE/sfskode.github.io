@@ -21,6 +21,8 @@ export default defineConfig({
   vite: { plugins: [salesforceApi] },
   site,
   output: 'static',
+  // The old "Web & DevOps" track became "Integrations & DevOps". Keep old links and bookmarks working.
+  redirects: { '/category/web-and-devops': '/category/integrations-and-devops/' },
   integrations: [
     sitemap({
       filter: (page) => !HIDDEN.has(new URL(page).pathname),

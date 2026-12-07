@@ -11,6 +11,7 @@ A static, SEO-friendly site built with Astro. Articles are Markdown files. No da
 | `npm run build` | Build the site into `dist/` |
 | `npm run preview` | Serve the built `dist/` locally |
 | `npm run check` | Type-check the Astro and TypeScript code (run before every deploy) |
+| `npm run check:content` | Check every article: required metadata, heading order, internal links, code-fence labels, review labels. Also runs in the deploy workflow |
 | `node scripts/server.mjs` | The production static server (gzip/brotli, caching, 503 maintenance mode). `PORT=4401 node scripts/server.mjs` picks a port |
 
 ## Playground (optional)

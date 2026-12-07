@@ -1,0 +1,17 @@
+{
+  "name": "sf-skode-code-audit",
+  "private": true,
+  "type": "module",
+  "description": "Parses, compiles and tests the code samples embedded in the site's articles. Run: npm install && npm run audit",
+  "scripts": {
+    "audit": "node audit.mjs",
+    "selftest": "node audit.mjs --selftest"
+  },
+  "dependencies": {
+    "@apexdevtools/apex-parser": "5.3.0",
+    "@lwc/compiler": "9.6.1",
+    "fast-xml-parser": "4.5.7",
+    "ts5": "npm:typescript@5.6.3",
+    "yaml": "2.9.1"
+  }
+}
