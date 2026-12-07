@@ -1,0 +1,33 @@
+---
+// Reading mode, completion and bookmark controls. All hidden until JavaScript runs (scripts/lesson.ts),
+// so without JavaScript the page is just the complete guide.
+import Icon from './Icon.astro';
+---
+
+<div class="lbar" data-lesson-bar hidden>
+  <div class="lbar__row">
+    <div class="lbar__view">
+      <span class="lbar__label" id="view-l">Reading mode</span>
+      <span class="seg" role="group" aria-labelledby="view-l">
+        <button class="seg__btn" type="button" data-view="all" aria-pressed="true">Complete guide</button>
+        <button class="seg__btn" type="button" data-view="steps" aria-pressed="false">Step by step</button>
+      </span>
+    </div>
+    <div class="lbar__acts">
+      <button class="btn btn--sm" type="button" data-done-btn aria-pressed="false"><Icon name="check" size={16} /><span>Mark as complete</span></button>
+      <button class="btn btn--sm bm" type="button" data-save-btn aria-pressed="false"><Icon name="bookmark" size={16} /><span>Save for later</span></button>
+    </div>
+  </div>
+  <div class="lbar__steps" data-steps-ui hidden>
+    <label class="select">
+      <span class="sr-only">Jump to a step</span>
+      <select data-step-select></select>
+      <Icon name="chevron" size={16} />
+    </label>
+    <span class="lbar__count" data-step-label aria-live="polite"></span>
+    <span class="lbar__btns">
+      <button class="btn btn--sm" type="button" data-step-prev><Icon name="arrow-left" size={16} />Previous</button>
+      <button class="btn btn--sm btn--primary" type="button" data-step-next>Next<Icon name="arrow-right" size={16} /></button>
+    </span>
+  </div>
+</div>

@@ -1,5 +1,6 @@
 // Article pages: reading progress, table-of-contents scroll-spy, copy buttons, heading anchors, text size.
 import { copyText, announce, frame, clamp } from './util';
+import { initLesson, type Lesson } from './lesson';
 
 const prose = document.querySelector<HTMLElement>('[data-prose]');
 const bar = document.querySelector<HTMLElement>('[data-progress]');
@@ -27,6 +28,7 @@ document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]').forEach((a) => {
 });
 const sideToc = document.querySelector<HTMLElement>('.toc--side');
 let current = '';
+let lesson: Lesson | null = null; // set below; in step-by-step mode the progress meter counts steps
 
 /** Scroll `box` just enough to show `el`, without ever scrolling the page itself. */
 function keepVisible(box: HTMLElement, el: HTMLElement) {
@@ -42,6 +44,8 @@ function update() {
     const r = prose.getBoundingClientRect();
     const total = Math.max(r.height - window.innerHeight * 0.6, 1);
     p = clamp(-r.top / total, 0, 1);
+    const st = lesson?.steps();
+    if (st) p = (st.i + p) / st.n; // inside one step: whole steps done plus how far through this one
     if (bar) bar.style.transform = `scaleX(${p})`;
     if (meter) meter.style.transform = `scaleX(${p})`;
     if (pct) pct.textContent = `${Math.round(p * 100)}%`;
@@ -51,6 +55,7 @@ function update() {
   const line = header + 24;
   let id = '';
   for (const h of heads) {
+    if (h.classList.contains('is-off')) continue; // hidden by the step-by-step view
     if (h.getBoundingClientRect().top <= line) id = h.id;
     else break;
   }
@@ -70,6 +75,10 @@ function update() {
 const onScroll = frame(update);
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
+if (prose) {
+  const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() ?? '');
+  lesson = initLesson(prose, slug, onScroll);
+}
 update();
 
 /* ---------- Text size (saved per browser) ---------- */

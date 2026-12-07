@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { getArticles, readingTime, levelsOf, levelLabel, safeJson } from '../lib/articles';
+import { PATHWAYS } from '../config/pathways';
+import { CONTENT_TYPE_INFO } from '../config/learning';
+
+const articles = await getArticles();
+const byId = new Map(articles.map((a) => [a.id, a]));
+const info = (id: string) => {
+  const a = byId.get(id)!;
+  return {
+    id,
+    title: a.data.title,
+    type: a.data.contentType ? CONTENT_TYPE_INFO[a.data.contentType].label : '',
+    level: levelLabel(levelsOf(a)),
+    mins: readingTime(a.body),
+  };
+};
+const paths = PATHWAYS.map((p) => ({ ...p, items: p.lessons.filter((s) => byId.has(s)).map(info) }));
+// Titles for the "saved" list, which the page script fills in from this browser's saved slugs.
+const titles = Object.fromEntries(articles.map((a) => [a.id, a.data.title]));
+const total = articles.length;
+---
+
+<BaseLayout title="Learn step by step" description="Eight learning paths through the guides, in the order to read them, with progress that stays in your own browser.">
+  <div class="container">
+    <header class="learn-hero">
+      <p class="eyebrow"><span>Learn</span></p>
+      <h1 data-words class="display">Learn in the right order</h1>
+      <p>Each path lists the guides in the order to read them. Mark a lesson complete and your progress is kept in this browser only. There is no account and nothing is sent anywhere.</p>
+    </header>
+
+    <div class="lstats" data-js-only hidden data-learn-stats>
+      <div class="lstat"><b data-stat="done">0</b><span>Lessons completed</span></div>
+      <div class="lstat"><b data-stat="paths">0</b><span>Paths started</span></div>
+      <div class="lstat"><b data-stat="saved">0</b><span>Saved for later</span></div>
+      <div class="lstat"><b>{total}</b><span>Guides on the site</span></div>
+    </div>
+
+    <div class="lnext" data-learn-next>
+      <div>
+        <span class="lnext__k" data-next-k>Continue where you left off</span>
+        <span class="lnext__t" data-next-t></span>
+      </div>
+      <a class="btn btn--primary" data-next-go href="/articles/">Continue<Icon name="arrow-right" size={18} /></a>
+    </div>
+
+    <nav aria-label="Learning paths" class="chips" style="margin-bottom: 28px">
+      {paths.map((p) => <a class="chip" href={`#${p.slug}`}>{p.title}</a>)}
+    </nav>
+
+    {paths.map((p) => (
+      <section class="path" id={p.slug} aria-labelledby={`${p.slug}-h`} data-path data-lessons={p.items.map((i) => i.id).join(',')}>
+        <div class="path__head">
+          <div>
+            <h2 id={`${p.slug}-h`}>{p.title}</h2>
+            <p class="path__sum">{p.summary}</p>
+            <p class="path__aud">{p.audience}</p>
+          </div>
+          <span class="path__count" data-path-count>{p.items.length} lessons</span>
+        </div>
+        <div class="path__meter" aria-hidden="true"><i data-path-meter></i></div>
+        <ol class="path__list">
+          {p.items.map((i) => (
+            <li data-lesson={i.id}>
+              <span>
+                <a href={`/articles/${i.id}/`}>{i.title}</a>
+                <span class="path__meta">{[i.type, i.level, `${i.mins} min read`].filter(Boolean).join(' · ')}</span>
+              </span>
+              <span class="path__flag" data-flag></span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <section class="lmine" aria-labelledby="mine-h" data-learn-mine>
+      <h2 id="mine-h">Your saved lessons and your data</h2>
+      <div data-saved-box hidden>
+        <ul data-saved-list></ul>
+      </div>
+      <p data-saved-empty>Lessons you save from an article appear here.</p>
+      <p>Progress, saved lessons, your last step in each guide and your reading mode are stored in this browser's local storage under <code>skode:progress:v1</code>. They are never uploaded, so they do not follow you to another browser or device. Clearing your browser data removes them.</p>
+      <div class="lmine__acts" data-js-only hidden>
+        <button class="btn" type="button" data-export>Show a copy I can keep</button>
+        <button class="btn" type="button" data-reset>Reset my progress</button>
+      </div>
+      <textarea data-export-box hidden readonly aria-label="Your progress as text" rows="8"></textarea>
+      <p class="lmine__note" data-reset-note hidden></p>
+    </section>
+  </div>
+
+  <script type="application/json" id="lesson-titles" set:html={safeJson(titles)} />
+  <script>
+    import '../scripts/learn';
+  </script>
+</BaseLayout>

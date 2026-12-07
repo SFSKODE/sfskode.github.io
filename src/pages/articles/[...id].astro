@@ -7,9 +7,13 @@ import CoverImage from '../../components/CoverImage.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import Icon from '../../components/Icon.astro';
+import LessonBrief from '../../components/LessonBrief.astro';
+import LessonBar from '../../components/LessonBar.astro';
 import { getArticles, related, readingTime, fmtDate, isoDate, getCategory, tagSlug, levelsOf, levelLabel, levelSlug } from '../../lib/articles';
 import { ogCoverPath } from '../../lib/covers';
 import { SITE } from '../../config/site';
+import { CONTENT_TYPE_INFO } from '../../config/learning';
+import { pathFor } from '../../config/pathways';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -30,6 +34,14 @@ const mins = readingTime(article.body);
 const lv = levelsOf(article);
 const og = await ogCoverPath(d.cover);
 const ogAbs = new URL(og ?? '/og-default.png', Astro.site).toString();
+const ctype = d.contentType ? CONTENT_TYPE_INFO[d.contentType] : undefined;
+const titles: Record<string, string> = Object.fromEntries(pool.map((a) => [a.id, a.data.title]));
+// Lesson order comes from the learning path (config/pathways.ts), not from the publishing date.
+const pathInfo = pathFor(article.id);
+const live = pathInfo ? pathInfo.path.lessons.filter((s) => titles[s]) : [];
+const at = live.indexOf(article.id);
+const prevLesson = at > 0 ? live[at - 1] : null;
+const nextLesson = at >= 0 && at < live.length - 1 ? live[at + 1] : null;
 const shareText = encodeURIComponent(d.title);
 const shareUrl = encodeURIComponent(url);
 
@@ -73,6 +85,7 @@ const jsonLd = [
             </ol>
           </nav>
           <div class="article__tags">
+            {ctype && <span class="tag tag--type">{ctype.label}</span>}
             <a class="tag" href={`/category/${cat.slug}/`}><i class="dot"></i>{cat.short}</a>
             <span class="level level--inline" data-lv={levelSlug(lv[0])} data-lv-max={levelSlug(lv[lv.length - 1])}><span class="level__bars" aria-hidden="true"><i></i><i></i><i></i></span>{levelLabel(lv)}</span>
           </div>
@@ -90,11 +103,14 @@ const jsonLd = [
               <span>{mins} min read</span>
               {d.apiVersion && <span>API {d.apiVersion}</span>}
               {d.updatedAt && <span class="byline__upd">Updated {fmtDate(d.updatedAt)}</span>}
+              <span class="byline__done" data-done-badge hidden><Icon name="check" size={14} />Completed</span>
             </div>
           </div>
         </header>
 
         <div class="article__main">
+          <LessonBrief data={d} path={pathInfo} titles={titles} />
+
           <div class="article__cover">
             <CoverImage cover={d.cover} category={d.category} sizes="(min-width: 1040px) 760px, 94vw" widths={[480, 760, 1080, 1520]} eager />
           </div>
@@ -108,9 +124,32 @@ const jsonLd = [
             </details>
           )}
 
+          <LessonBar />
+
           <div class="prose" data-prose><Content /></div>
 
+          <div class="lbar lbar--foot" data-steps-foot hidden>
+            <span class="lbar__btns">
+              <button class="btn btn--sm" type="button" data-step-prev><Icon name="arrow-left" size={16} />Previous step</button>
+              <button class="btn btn--sm btn--primary" type="button" data-step-next>Next step<Icon name="arrow-right" size={16} /></button>
+            </span>
+          </div>
+
           <div class="article__foot">
+            <div class="finish" data-js-only hidden>
+              <button class="btn" type="button" data-done-btn aria-pressed="false"><Icon name="check" size={18} /><span>Mark as complete</span></button>
+              <p>Saved in this browser only. <a href="/learn/">See your progress</a></p>
+            </div>
+
+            {d.changelog.length > 0 && (
+              <details class="changelog">
+                <summary>What changed in this article<Icon name="chevron" size={18} /></summary>
+                <ul role="list">
+                  {[...d.changelog].sort((a, b) => b.date.getTime() - a.date.getTime()).map((c) => <li><time datetime={isoDate(c.date)}>{fmtDate(c.date)}</time> {c.note}</li>)}
+                </ul>
+              </details>
+            )}
+
             {d.sources.length > 0 ? (
               <section class="refs" aria-labelledby="refs-h">
                 <h2 id="refs-h"><Icon name="shield" size={20} />Sources and references</h2>
@@ -132,7 +171,12 @@ const jsonLd = [
               <div class="chips" aria-label="Tags">{[...new Set(d.tags)].map((t) => <a class="chip" href={`/tag/${tagSlug(t)}/`}>{t}</a>)}</div>
             )}
 
-            {(prev || next) && (
+            {pathInfo && (prevLesson || nextLesson) ? (
+              <nav class="pn" aria-label={`Lessons in ${pathInfo.path.title}`}>
+                {prevLesson ? <a href={`/articles/${prevLesson}/`} rel="prev"><small><Icon name="arrow-left" size={14} />Previous lesson</small><b>{titles[prevLesson]}</b></a> : <span />}
+                {nextLesson ? <a class="next" href={`/articles/${nextLesson}/`} rel="next"><small>Next lesson<Icon name="arrow-right" size={14} /></small><b>{titles[nextLesson]}</b></a> : <span />}
+              </nav>
+            ) : (prev || next) && (
               <nav class="pn" aria-label="More articles">
                 {prev ? <a href={`/articles/${prev.id}/`} rel="prev"><small><Icon name="arrow-left" size={14} />Previous article</small><b>{prev.data.title}</b></a> : <span />}
                 {next ? <a class="next" href={`/articles/${next.id}/`} rel="next"><small>Next article<Icon name="arrow-right" size={14} /></small><b>{next.data.title}</b></a> : <span />}
@@ -169,7 +213,7 @@ const jsonLd = [
     </div>
 
     {rel.length > 0 && (
-      <section class="section" aria-labelledby="rel-h">
+      <section class="section section--after-article" aria-labelledby="rel-h">
         <div class="container">
           <SectionHead id="rel-h" num="Next" eyebrow="Up next" title="Keep <em>reading</em>" />
           <div class="grid grid--cards">{rel.map((a, i) => <ArticleCard article={a} i={i} />)}</div>

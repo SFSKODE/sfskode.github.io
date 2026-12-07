@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { getArticles } from '../lib/articles';
+import { CONTENT_TYPES, CONTENT_TYPE_INFO, CODE_CHECK_INFO, REVIEW_LEVELS } from '../config/learning';
+
+// Counts are computed at build time, so this page can never drift from the articles it describes.
+const articles = await getArticles();
+const n = articles.length;
+const count = (f: (a: (typeof articles)[number]) => boolean) => articles.filter(f).length;
+const verified = count((a) => a.data.reviewLevel === 'verified');
+const scanned = count((a) => a.data.reviewLevel === 'scanned');
+const tested = count((a) => a.data.codeChecks.includes('node-tests'));
+const lwc = count((a) => a.data.codeChecks.includes('lwc-compiler'));
+const syntax = count((a) => a.data.codeChecks.includes('syntax'));
+const typed = new Map(CONTENT_TYPES.map((t) => [t, count((a) => a.data.contentType === t)]));
+---
+
+<BaseLayout title="Editorial standards" description="How SF SKODE guides are written, reviewed and checked, what each label means, and what the checks do not prove.">
+  <div class="container container--narrow">
+    <header class="page-head">
+      <p class="eyebrow"><span>Trust</span></p>
+      <h1 data-words class="display">Editorial standards</h1>
+      <p>What the labels on each guide mean, how the code is checked, and the limits of those checks.</p>
+    </header>
+
+    <div class="doc section--tight">
+      <p class="doc__lead">A guide is only useful if you can tell how far to trust it. Every article shows when it was last reviewed, how, and what was run over its code. This page explains those labels in plain words.</p>
+
+      <h2>Review labels</h2>
+      <div class="std">
+        <div class="std__card">
+          <h3>{REVIEW_LEVELS.verified.label}</h3>
+          <p>{REVIEW_LEVELS.verified.what} Its sources are linked at the bottom of the article.</p>
+          <p class="tag-line">{verified} of {n} articles right now</p>
+        </div>
+        <div class="std__card">
+          <h3>{REVIEW_LEVELS.scanned.label}</h3>
+          <p>{REVIEW_LEVELS.scanned.what} Where a statement matters to your decision, check it against the official page linked in the sources.</p>
+          <p class="tag-line">{scanned} of {n} articles right now</p>
+        </div>
+      </div>
+      <p>The date next to the label is the last time a person actually re-checked the article. It is not changed just because the page was rebuilt. If something changed, the article shows a short list of what changed and when.</p>
+
+      <h2>How the code is checked</h2>
+      <p>Code samples in the guides are checked by tools, not by eye. These are the checks, and the labels they produce:</p>
+      <div class="std std--2">
+        {Object.entries(CODE_CHECK_INFO).map(([k, v]) => (
+          <div class="std__card">
+            <h3>{v.label}</h3>
+            <p>{v.what}</p>
+            <p class="tag-line">{k === 'syntax' ? syntax : k === 'lwc-compiler' ? lwc : tested} of {n} articles</p>
+          </div>
+        ))}
+      </div>
+      <ul>
+        <li><strong>Apex</strong> is parsed with an open-source Apex parser. A separate check looks at modifier order. Apex accepts modifiers in any order, but Salesforce's own examples put the access modifier first, as in <code>global override</code> and <code>public static</code>, so the guides do too.</li>
+        <li><strong>JavaScript, TypeScript, JSX and TSX</strong> are parsed with the TypeScript compiler. <strong>JSON, YAML, XML and shell</strong> samples are parsed with a matching parser.</li>
+        <li><strong>Lightning web components</strong> and their templates are compiled with the LWC compiler.</li>
+        <li><strong>Node samples with tests</strong> are rebuilt from the article text, file by file, and run with the Node test runner. They pass.</li>
+      </ul>
+
+      <h2>What these checks do not prove</h2>
+      <p class="notice">None of the code has been deployed to or run in a Salesforce org. A parser can tell you the code is well formed. It cannot tell you that a field exists in your org, that your edition allows a feature, that a permission is assigned, or that a limit behaves the same in your transaction. Apex tests inside the guides are checked for syntax and written to be run in your own sandbox. They have not been executed here.</p>
+      <p>Always try a guide in a sandbox or scratch org before you use it in production.</p>
+
+      <h2>Sources and release facts</h2>
+      <ul>
+        <li>Official Salesforce documentation comes first. When a claim rests on anything else, such as a community post, the article says so.</li>
+        <li>Releases are named with their API version, for example Winter '27 is API 68.0. Beta, pilot and developer-preview features are labelled as such and should not be treated as stable.</li>
+        <li>Examples use fictional companies and made-up data.</li>
+        <li>Where a point could not be confirmed, the article says so instead of guessing.</li>
+      </ul>
+
+      <h2>Article types</h2>
+      <p>Each article has one primary type, so you know what you are about to read. A decision guide does not carry empty setup steps just because a tutorial would.</p>
+      <ul>
+        {CONTENT_TYPES.map((t) => <li><strong>{CONTENT_TYPE_INFO[t].label}</strong> ({typed.get(t)}): {CONTENT_TYPE_INFO[t].what}</li>)}
+      </ul>
+
+      <h2>Corrections</h2>
+      <p>Found a mistake, an outdated step or a broken link? Write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with the article title and the sentence. Fixes are made in the article, listed under "What changed in this article", and the review date moves only when the article has been re-checked.</p>
+
+      <p class="notice" style="margin-top:28px">{SITE.disclaimer}</p>
+      <p style="margin-top:28px"><a class="btn btn--primary" href="/learn/">Start learning in order</a></p>
+    </div>
+  </div>
+</BaseLayout>

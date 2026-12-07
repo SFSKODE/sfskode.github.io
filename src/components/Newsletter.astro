@@ -9,8 +9,10 @@ const action = SITE.newsletterAction;
     <div class="cta" data-reveal>
       <div class="cta__text">
         <p class="eyebrow"><span>Stay current</span></p>
-        <h2 id="nl-title" data-words>Get new guides <em>as they're published.</em></h2>
-        <p>Salesforce, Agentforce and React tutorials, sent when they go live. No spam, and you can unsubscribe anytime.</p>
+        <h2 id="nl-title" data-words>Follow new guides <em>as they're published.</em></h2>
+        {action
+          ? <p>Salesforce, Agentforce and React tutorials, emailed when they go live. You can unsubscribe at any time.</p>
+          : <p>New Salesforce, Agentforce and React guides appear in the site's RSS feed when they go live. Add it to Feedly, Inoreader or any feed reader. There is no email list.</p>}
       </div>
       <div class="cta__action">
         {action ? (

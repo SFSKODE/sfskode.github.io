@@ -3,6 +3,7 @@ import { SITE } from '../config/site';
 import Icon from './Icon.astro';
 const { currentPath = '/' } = Astro.props;
 const links = [
+  { href: '/learn/', label: 'Learn', icon: 'route' },
   { href: '/articles/', label: 'Articles', icon: 'book' },
   { href: '/categories/', label: 'Topics', icon: 'compass' },
   { href: '/playground/', label: 'Playground', icon: 'terminal', isNew: true },

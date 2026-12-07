@@ -1,0 +1,86 @@
+---
+// The top of a lesson: what you will learn, what to know first, and how the article was checked.
+// Everything here comes from the article's front matter. If a field is missing the block simply
+// does not render, so an older article still looks right.
+import Icon from './Icon.astro';
+import { CONTENT_TYPE_INFO, REVIEW_LEVELS, CODE_CHECK_INFO, codeLabel } from '../config/learning';
+import { fmtDate } from '../lib/articles';
+import type { Pathway } from '../config/pathways';
+
+interface Props {
+  data: {
+    contentType?: keyof typeof CONTENT_TYPE_INFO;
+    outcome?: string;
+    objectives: string[];
+    prerequisites: { text: string; slug?: string }[];
+    release?: string;
+    reviewLevel?: keyof typeof REVIEW_LEVELS;
+    reviewedOn?: Date;
+    codeChecks: string[];
+  };
+  path?: { path: Pathway; index: number };
+  titles: Record<string, string>; // slug -> article title, for prerequisite links
+}
+const { data, path, titles } = Astro.props;
+const type = data.contentType ? CONTENT_TYPE_INFO[data.contentType] : undefined;
+const review = data.reviewLevel ? REVIEW_LEVELS[data.reviewLevel] : undefined;
+const checks = data.codeChecks;
+---
+
+{type && data.objectives.length > 0 && (
+  <section class="brief" aria-labelledby="brief-h">
+    <div class="brief__main">
+      <h2 class="brief__h" id="brief-h">What you will learn</h2>
+      {data.outcome && <p class="brief__outcome"><b>{type.lead}</b> {data.outcome}.</p>}
+      <ul class="brief__list" role="list">
+        {data.objectives.map((o) => <li><Icon name="check" size={18} /><span>{o}</span></li>)}
+      </ul>
+    </div>
+    <div class="brief__side">
+      <h2 class="brief__h">Before you start</h2>
+      {data.prerequisites.length > 0 ? (
+        <ul class="brief__pre" role="list">
+          {data.prerequisites.map((p) => (
+            <li>{p.slug && titles[p.slug] ? <a href={`/articles/${p.slug}/`}>{p.text}</a> : p.text}</li>
+          ))}
+        </ul>
+      ) : (
+        <p class="brief__none">Nothing else needs to be read first.</p>
+      )}
+      {path && (
+        <p class="brief__path">
+          <Icon name="route" size={16} />
+          <span>
+            Lesson {path.index + 1} of {path.path.lessons.length} in <a href={`/learn/#${path.path.slug}`}>{path.path.title}</a>.<span data-path-progress data-lessons={path.path.lessons.join(',')}></span>
+          </span>
+        </p>
+      )}
+    </div>
+  </section>
+)}
+
+{(review || checks.length > 0 || data.release) && (
+  <section class="trust" aria-label="How this article was checked">
+    {review && (
+      <div class="trust__item">
+        <span class="trust__k">Review</span>
+        <b class={`trust__v trust__v--${data.reviewLevel}`}>{review.label}</b>
+        {data.reviewedOn && <small>Reviewed {fmtDate(data.reviewedOn)}</small>}
+      </div>
+    )}
+    {data.release && (
+      <div class="trust__item">
+        <span class="trust__k">Release</span>
+        <b class="trust__v">{data.release}</b>
+      </div>
+    )}
+    {checks.length > 0 && (
+      <div class="trust__item">
+        <span class="trust__k">Code</span>
+        <b class="trust__v" title={checks.map((c) => CODE_CHECK_INFO[c as keyof typeof CODE_CHECK_INFO]?.what).filter(Boolean).join(' ')}>{codeLabel(checks)}</b>
+        <small>Not deployed to a Salesforce org.</small>
+      </div>
+    )}
+    <a class="trust__more" href="/editorial-standards/">What these labels mean<Icon name="arrow-right" size={14} /></a>
+  </section>
+)}

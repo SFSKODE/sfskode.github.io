@@ -1,21 +1,75 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
+
+// The page describes the site as it is configured, so it stays true if you switch a service on later.
+const analytics = Boolean(SITE.cloudflareAnalyticsToken);
+const contactForm = Boolean(SITE.contactFormAction);
+const newsletter = Boolean(SITE.newsletterAction);
 ---
 
-<BaseLayout title="Privacy Policy" description="How this site handles your data.">
+<BaseLayout title="Privacy Policy" description="What this site collects, what stays in your browser, and how the Playground handles your Salesforce sign-in.">
   <div class="container container--narrow">
-    <header class="page-head"><h1 data-words class="display">Privacy Policy</h1><p>Last updated: November 2026</p></header>
+    <header class="page-head"><h1 data-words class="display">Privacy Policy</h1><p>Last updated: December 2026</p></header>
     <div class="doc section--tight">
-      <p>This is a template. Have it reviewed against the laws that apply to you before relying on it.</p>
-      <h2>What we collect</h2>
-      <p>This site does not require accounts. If you subscribe to the newsletter or use the contact form, we receive the details you submit (such as your name and email address) and use them only to respond or send the updates you asked for.</p>
+      <p class="doc__lead">There are no accounts, no advertising and no tracking scripts. The site keeps a few preferences in your own browser, and the optional Playground signs in to Salesforce on Salesforce's own page.</p>
+
+      <h2>What this site collects</h2>
+      <p>The site does not ask you to create an account or sign in to read anything. It does not run advertising, cross-site tracking or social media pixels. The only things that reach the author are messages you choose to send.</p>
+
+      <h2>Hosting and visit logs</h2>
+      <p>The site is a static website hosted on GitHub Pages. Like any web host, GitHub receives technical details such as your IP address and browser type when your browser requests a page, and may keep logs under its own privacy statement. The author does not receive those logs. Fonts and images are served from the site itself, so reading an article does not contact a font or image network.</p>
+
       <h2>Analytics</h2>
-      <p>If enabled, we use privacy-friendly analytics that do not use advertising cookies. Your theme preference (light or dark) is stored in your browser's local storage and never sent to us.</p>
+      {analytics
+        ? <p>The site uses Cloudflare Web Analytics, a privacy-focused service that does not use cookies or track you across sites, to count visits and popular pages.</p>
+        : <p>No analytics script runs on this site at the moment. If that changes, this page will say so before it does.</p>}
+
+      <h2>Contact and email</h2>
+      {contactForm
+        ? <p>When you use the contact form, the name, email address and message you type are sent to the form service configured for this site and then to the author. They are used only to reply.</p>
+        : <p>The contact form does not send anything to a server. It opens a message in your own email app, addressed to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, and nothing is sent until you send it from your email app. Your email provider then handles that message under its own policy.</p>}
+      {newsletter
+        ? <p>If you subscribe by email, your address is stored by the email service configured for this site and used only to send new guides. Every email carries an unsubscribe link.</p>
+        : <p>The site has no email list. To follow new guides, use the <a href="/follow/">RSS feed</a> in a feed reader. The feed reader's own privacy policy applies to your subscription.</p>}
+
+      <h2>What is stored in your browser</h2>
+      <p>These items live in your browser's local storage on your own device. Except for the Playground session token, they are never sent to the site or to anyone else. You can delete them at any time by clearing this site's data in your browser, and the <a href="/learn/">Learn page</a> has a button that resets your learning progress.</p>
+      <div class="table-wrap" role="region" aria-label="Browser storage, scrollable" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td>Theme and text size</td><td>Remembers light or dark and the reading size you chose.</td></tr>
+            <tr><td>Reading position and learning progress</td><td>The last guide you opened and how far you got, which lessons you marked complete, guides you saved, your last step in each guide, and whether you prefer the complete guide or step by step. This powers "Continue learning" and stays on your device.</td></tr>
+            <tr><td>Library view</td><td>Remembers whether you prefer the grid or the list.</td></tr>
+            <tr><td>Playground work</td><td>Your drafts, history, saved snippets, finished challenges and editor settings.</td></tr>
+            <tr><td>Playground org list</td><td>Names and usernames of up to four orgs you connected before, so you can reconnect quickly. Never passwords or tokens.</td></tr>
+            <tr><td>Playground app key</td><td>If you use your own Salesforce app, its Consumer Key. The Consumer Key is an identifier, not a secret.</td></tr>
+            <tr><td>Playground session token</td><td>Only while you are connected. An encrypted token that the Playground service uses to act for you. Disconnect removes it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The Playground and your Salesforce org</h2>
+      <p>The Playground lets you run SOQL and Apex in a Salesforce org you choose. Signing in happens on Salesforce's own login page using OAuth 2.0 with PKCE. Your Salesforce password is never typed on this site and the site never sees it.</p>
+      <ul>
+        <li>The Playground service, hosted on Render, receives the one-time authorization code from Salesforce and exchanges it for tokens.</li>
+        <li>Salesforce tokens are kept by the Playground service, not in your browser's readable storage, and are not written to its logs.</li>
+        <li>A sign-in lasts at most eight hours and ends sooner after two hours without use. A short-lived cookie (about ten minutes) ties a sign-in attempt to the browser that started it.</li>
+        <li>Disconnect ends the session and asks Salesforce to revoke the token.</li>
+        <li>Your queries and Apex run in the org you connected, under that org's own permissions and logging. Use a sandbox or a Developer Edition org for learning, not a production org that holds customer data.</li>
+      </ul>
+
       <h2>Third parties</h2>
-      <p>Newsletter and contact messages may be processed by the email or form service configured for this site. Links to external sites are governed by those sites' own policies.</p>
-      <h2>Your rights</h2>
-      <p>You can ask us to access, correct or delete the personal data we hold about you by emailing <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+      <p>GitHub (hosting), Render (the Playground service) and Salesforce (the Playground sign-in and the org you connect) process data as described above. Links to other websites, including the share buttons for X and LinkedIn, only leave this site when you click them, and those sites' own policies apply from then on.</p>
+
+      <h2>Your choices and your rights</h2>
+      <p>You can use the whole site without giving any personal information. Depending on where you live, you may have the right to ask what personal data is held about you, to correct it or to have it deleted. The author holds only the messages you send by email, and you can ask for them to be deleted by emailing <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+
+      <h2>Changes</h2>
+      <p>If the way the site handles data changes, this page and its date will change first.</p>
+
+      <p class="doc__note">This page describes in plain language how the site works today. It is not legal advice, and it has not been reviewed by a lawyer.</p>
     </div>
   </div>
 </BaseLayout>

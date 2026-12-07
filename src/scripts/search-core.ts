@@ -11,6 +11,10 @@ export interface SearchItem {
   date: string;
   mins: number;
   api?: string;
+  kind?: string; // content type slug: tutorial, decision, ...
+  kindLabel?: string;
+  review?: string; // 'verified' | 'scanned'
+  reviewLabel?: string;
   text: string;
   thumb?: { src: string; w: number; h: number } | null;
   level?: { first: string; last: string; label: string } | null;
@@ -83,12 +87,14 @@ export const levelsCovered = (it: SearchItem) => {
   return a < 0 || b < 0 ? [] : LEVEL_ORDER.slice(a, b + 1);
 };
 
-export interface Filters { cat?: string; level?: string }
+export interface Filters { cat?: string; level?: string; kind?: string; review?: string }
 /** Filter and rank articles. With no query the index order (newest first) is kept. */
 export function searchDetailed(items: SearchItem[], query: string, f: Filters = {}): Match[] {
   let pool = items;
   if (f.cat) pool = pool.filter((i) => i.categorySlug === f.cat);
   if (f.level) pool = pool.filter((i) => levelsCovered(i).includes(f.level!));
+  if (f.kind) pool = pool.filter((i) => i.kind === f.kind);
+  if (f.review) pool = pool.filter((i) => i.review === f.review);
   const terms = toTerms(query);
   if (!terms.length) return pool.map((it) => ({ it, score: 0, why: [] }));
   return pool

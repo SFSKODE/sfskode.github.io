@@ -6,7 +6,7 @@ import {
 import { iconSvg } from './icons';
 
 type TypeKey = 'all' | 'articles' | 'topics' | 'tags' | 'pages';
-interface State { q: string; type: TypeKey; track: string; level: string; sort: string; group: 'track' | 'none' }
+interface State { q: string; type: TypeKey; track: string; level: string; kind: string; review: string; sort: string; group: 'track' | 'none' }
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s);
 const input = $<HTMLInputElement>('#search-page-input');
@@ -20,7 +20,7 @@ const activeEl = $('[data-active-filters]');
 const fToggle = $<HTMLButtonElement>('[data-filters-toggle]');
 const fCount = $('[data-fcount]');
 
-const DEF: State = { q: '', type: 'all', track: '', level: '', sort: 'rel', group: 'track' };
+const DEF: State = { q: '', type: 'all', track: '', level: '', kind: '', review: '', sort: 'rel', group: 'track' };
 let st: State = { ...DEF };
 let data: SearchIndex | null = null;
 const expanded = new Set<string>();
@@ -35,6 +35,8 @@ function readUrl() {
     type: pick('type', ['all', 'articles', 'topics', 'tags', 'pages'] as const, 'all'),
     track: p.get('track') ?? '',
     level: pick('level', ['', 'beginner', 'intermediate', 'advanced'] as const, ''),
+    kind: pick('kind', ['', 'concept', 'tutorial', 'decision', 'troubleshooting', 'reference', 'release', 'security', 'course', 'pattern'] as const, ''),
+    review: pick('review', ['', 'verified'] as const, ''),
     sort: pick('sort', ['rel', 'new', 'old', 'short', 'az'] as const, 'rel'),
     group: pick('group', ['track', 'none'] as const, 'track'),
   };
@@ -42,7 +44,7 @@ function readUrl() {
 function writeUrl() {
   const p = new URLSearchParams();
   if (st.q.trim()) p.set('q', st.q.trim());
-  for (const k of ['type', 'track', 'level', 'sort', 'group'] as const) if (st[k] !== DEF[k]) p.set(k, st[k]);
+  for (const k of ['type', 'track', 'level', 'kind', 'review', 'sort', 'group'] as const) if (st[k] !== DEF[k]) p.set(k, st[k]);
   const qs = p.toString();
   history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
 }
@@ -105,7 +107,7 @@ function browseView(): string {
 
 function emptyView(): string {
   const d = data!;
-  const hasFilters = !!(st.track || st.level || st.type !== 'all');
+  const hasFilters = !!(st.track || st.level || st.kind || st.review || st.type !== 'all');
   const dym = didYouMean(d.articles, st.q);
   const tags = allTags(d.articles).slice(0, 6);
   return `<div class="sx__state"><div class="ico">${iconSvg('search', 28)}</div>` +
@@ -138,9 +140,12 @@ function render() {
   }
 
   // Counts for the sidebar (each ignores its own filter so you can see what switching would give).
-  const base = searchDetailed(d.articles, st.q, { cat: st.track, level: st.level });
-  const noTrack = searchDetailed(d.articles, st.q, { level: st.level });
-  const noLevel = searchDetailed(d.articles, st.q, { cat: st.track });
+  const f = { cat: st.track, level: st.level, kind: st.kind, review: st.review };
+  const base = searchDetailed(d.articles, st.q, f);
+  const noTrack = searchDetailed(d.articles, st.q, { ...f, cat: '' });
+  const noLevel = searchDetailed(d.articles, st.q, { ...f, level: '' });
+  const noKind = searchDetailed(d.articles, st.q, { ...f, kind: '' });
+  const noReview = searchDetailed(d.articles, st.q, { ...f, review: '' });
   const topics = hasQuery ? searchTracks(d.tracks, terms) : [];
   const tags = searchTags(d.articles, terms);
   const pages = searchPages(d.pages, terms);
@@ -149,9 +154,13 @@ function render() {
     articles: base.length, topics: topics.length, tags: tags.length, pages: pages.length,
     'track-all': noTrack.length,
     'level-all': noLevel.length,
+    'kind-all': noKind.length,
+    'review-all': noReview.length,
+    'review-verified': searchDetailed(d.articles, st.q, { ...f, review: 'verified' }).length,
   };
   for (const t of d.tracks) nums[`track-${t.slug}`] = noTrack.filter((m) => m.it.categorySlug === t.slug).length;
-  for (const l of ['beginner', 'intermediate', 'advanced']) nums[`level-${l}`] = searchDetailed(d.articles, st.q, { cat: st.track, level: l }).length;
+  for (const l of ['beginner', 'intermediate', 'advanced']) nums[`level-${l}`] = searchDetailed(d.articles, st.q, { ...f, level: l }).length;
+  for (const k of new Set(d.articles.map((a) => a.kind).filter(Boolean) as string[])) nums[`kind-${k}`] = noKind.filter((m) => m.it.kind === k).length;
   document.querySelectorAll<HTMLElement>('[data-n]').forEach((el) => {
     const v = nums[el.dataset.n!];
     el.textContent = v === undefined ? '' : String(v);
@@ -163,7 +172,7 @@ function render() {
   paintFilterUi();
   out.setAttribute('aria-busy', 'false');
 
-  const filtered = !!(st.track || st.level);
+  const filtered = !!(st.track || st.level || st.kind || st.review);
   if (!hasQuery && !filtered && st.type === 'all') {
     count.innerHTML = `<b>${d.articles.length}</b> guides to explore`;
     out.innerHTML = browseView();
@@ -171,9 +180,10 @@ function render() {
   }
 
   const wantArticles = st.type === 'all' || st.type === 'articles';
-  const wantTopics = (st.type === 'all' || st.type === 'topics') && !st.track && !st.level;
-  const wantTags = (st.type === 'all' || st.type === 'tags') && !st.track && !st.level;
-  const wantPages = (st.type === 'all' || st.type === 'pages') && !st.track && !st.level;
+  const narrowed = !!(st.track || st.level || st.kind || st.review);
+  const wantTopics = (st.type === 'all' || st.type === 'topics') && !narrowed;
+  const wantTags = (st.type === 'all' || st.type === 'tags') && !narrowed;
+  const wantPages = (st.type === 'all' || st.type === 'pages') && !narrowed;
 
   const arts = wantArticles ? sortMatches(base, terms) : [];
   const parts: string[] = [];
@@ -213,6 +223,8 @@ function paintFilterUi() {
   if (st.type !== 'all') chips.push({ k: 'type', label: `Show: ${st.type}` });
   if (st.track) chips.push({ k: 'track', label: `Topic: ${trackOf(st.track)?.short ?? st.track}` });
   if (st.level) chips.push({ k: 'level', label: `Level: ${st.level}` });
+  if (st.kind) chips.push({ k: 'kind', label: `Type: ${data?.articles.find((a) => a.kind === st.kind)?.kindLabel ?? st.kind}` });
+  if (st.review) chips.push({ k: 'review', label: 'Verified against official docs' });
   if (activeEl) {
     activeEl.hidden = chips.length === 0;
     activeEl.innerHTML = chips.map((c) => `<button class="chip" type="button" data-remove="${c.k}">${escapeHtml(c.label)}${iconSvg('close', 14)}<span class="sr-only"> remove filter</span></button>`).join('');

@@ -7,6 +7,11 @@ export const enhanceMarkdown = defineHastPlugin({
   element: {
     filter: ['table'],
     visit(node, ctx) {
+      // A table whose first header is a serial-number label ("#", "No.", "Step") gets a narrow, centred number column.
+      const first = (n) => (n.type === 'element' && n.tagName === 'th' ? n : (n.children ?? []).map(first).find(Boolean));
+      const head = first(node);
+      const headText = head ? ctx.textContent(head).trim() : '';
+      if (/^(#|no\.?|step|sr\.? ?no\.?)$/i.test(headText)) ctx.setProperty(node, 'className', ['tbl--num']);
       ctx.wrapNode(node, {
         type: 'element',
         tagName: 'div',

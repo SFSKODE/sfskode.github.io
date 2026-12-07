@@ -222,7 +222,7 @@
   h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 650; line-height: 1.06; letter-spacing: -0.034em; text-wrap: balance; font-optical-sizing: auto; overflow-wrap: break-word; }
   /* Emphasis inside headings becomes a soft blue-to-violet gradient instead of italics. */
   h1 em, h2 em, h3 em, .grad { font-style: normal; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-  h1 em .w > span, h2 em .w > span, h3 em .w > span { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; background-size: 100% 100%; }
+  h1 em .w > span, h2 em .w > span, h3 em .w > span { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; background-size: 100% 100%; padding: 0.12em 0.1em 0.26em 0; margin: -0.12em -0.1em -0.26em 0; }
   p { text-wrap: pretty; overflow-wrap: break-word; }
   ::selection { background: color-mix(in srgb, var(--blue-500) 34%, transparent); color: inherit; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 10px; }

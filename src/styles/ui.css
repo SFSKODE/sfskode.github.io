@@ -12,9 +12,11 @@
   a:hover > .u, a:focus-visible > .u, .u:hover { background-size: 100% 1.5px; }
 
   /* Word-by-word masked reveal. scripts/motion.ts wraps each word of [data-words] headings. */
-  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.06em 0.14em 0; margin: 0 -0.06em -0.14em 0; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.2em 0.12em 0.24em 0; margin: -0.2em -0.12em -0.24em 0; }
   .w > span { display: inline-block; transform: translateY(112%) rotate(3deg); transform-origin: 0 100%; opacity: 0; transition: transform 1s var(--ease-out), opacity 0.7s var(--ease-out); transition-delay: calc(var(--wi, 0) * 50ms + var(--d, 0ms)); will-change: transform; }
   [data-words].in .w > span { transform: none; opacity: 1; }
+  /* A long identifier in a title (for example UNABLE_TO_LOCK_ROW) must wrap instead of widening the page on phones. */
+  [data-words] { overflow-wrap: anywhere; }
 
   /* ----- Buttons: glossy pills with a light sweep ----- */
   .btn {

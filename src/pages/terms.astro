@@ -3,19 +3,41 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 ---
 
-<BaseLayout title="Terms & Conditions" description="Terms of use for this site.">
+<BaseLayout title="Terms & Conditions" description="Terms of use for SF SKODE: how you may use the guides, the code and the Playground.">
   <div class="container container--narrow">
-    <header class="page-head"><h1 data-words class="display">Terms &amp; Conditions</h1><p>Last updated: November 2026</p></header>
+    <header class="page-head"><h1 data-words class="display">Terms &amp; Conditions</h1><p>Last updated: December 2026</p></header>
     <div class="doc section--tight">
-      <p>This is a template. Have it reviewed before relying on it.</p>
-      <h2>Use of content</h2>
-      <p>Articles are provided for education. You may quote short excerpts with attribution and a link back. Do not republish full articles without permission.</p>
+      <p class="doc__lead">The guides are for learning. Test everything in a sandbox, check it against Salesforce's official documentation, and use the Playground only on orgs you are allowed to use.</p>
+
+      <h2>Using the guides and code</h2>
+      <p>Articles and code samples are provided for education. You may use the code samples in your own projects. You may quote short excerpts of the articles with attribution and a link back. Please do not republish whole articles without permission.</p>
+
       <h2>No warranty</h2>
-      <p>Salesforce changes frequently. Code and advice are provided as-is, without warranty. Test in a sandbox before using anything in production, and confirm against the official documentation.</p>
+      <p>Salesforce changes three times a year, and Agentforce changes faster. Guides carry a review label that says how they were checked, and the <a href="/editorial-standards/">editorial standards</a> explain what each label means. Even so, content and code are provided as is, without warranty of any kind. Test in a sandbox first, confirm against the current official documentation, and do not rely on a guide as your only check before changing a production org.</p>
+
+      <h2>The Playground</h2>
+      <ul>
+        <li>The Playground runs SOQL and Apex in a Salesforce org that you connect. You are responsible for having the right to use that org and for what you run in it.</li>
+        <li>Use a sandbox or a Developer Edition org. Do not connect an org that holds customer data unless you are authorized to and understand the risk.</li>
+        <li>Anything you run is subject to your org's permissions, limits and logging, and to Salesforce's own terms.</li>
+        <li>The Playground is a free learning tool. It can be slow, limited, changed or switched off at any time, and it comes with no promise of availability.</li>
+        <li>Do not use it to attack, probe or overload any system, or to try to get around Salesforce's controls.</li>
+      </ul>
+      <p>How sign-in and data are handled is described in the <a href="/privacy/">Privacy Policy</a>.</p>
+
+      <h2>Links and third parties</h2>
+      <p>Guides link to Salesforce documentation and other sites. The author does not control those sites and is not responsible for their content or availability.</p>
+
       <h2>Independence</h2>
       <p>{SITE.disclaimer}</p>
+
+      <h2>Changes</h2>
+      <p>These terms may change as the site changes. The date at the top shows the latest update. Continued use of the site after a change means you accept the updated terms.</p>
+
       <h2>Contact</h2>
-      <p><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+      <p>Questions or corrections: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+
+      <p class="doc__note">This page describes in plain language how the site may be used. It is not legal advice, and it has not been reviewed by a lawyer.</p>
     </div>
   </div>
 </BaseLayout>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { getArticles, categoryCounts, allTags, LEVELS, levelSlug } from '../lib/articles';
+import { CONTENT_TYPES, CONTENT_TYPE_INFO } from '../config/learning';
 const articles = await getArticles();
 const tracks = categoryCounts(articles);
 const popular = allTags(articles).slice(0, 7);
@@ -49,6 +50,20 @@ const popular = allTags(articles).slice(0, 7);
           <div class="fopts" role="radiogroup" aria-label="Level" data-group="level">
             <button class="fopt" type="button" role="radio" aria-checked="true" data-v="">Any level<span class="fopt__n" data-n="level-all"></span></button>
             {LEVELS.map((l) => <button class="fopt" type="button" role="radio" aria-checked="false" data-v={levelSlug(l)}>{l}<span class="fopt__n" data-n={`level-${levelSlug(l)}`}></span></button>)}
+          </div>
+        </div>
+        <div class="fgroup">
+          <h2>Article type</h2>
+          <div class="fopts" role="radiogroup" aria-label="Article type" data-group="kind">
+            <button class="fopt" type="button" role="radio" aria-checked="true" data-v="">Any type<span class="fopt__n" data-n="kind-all"></span></button>
+            {CONTENT_TYPES.map((k) => <button class="fopt" type="button" role="radio" aria-checked="false" data-v={k}>{CONTENT_TYPE_INFO[k].label}<span class="fopt__n" data-n={`kind-${k}`}></span></button>)}
+          </div>
+        </div>
+        <div class="fgroup">
+          <h2>Review</h2>
+          <div class="fopts" role="radiogroup" aria-label="Review level" data-group="review">
+            <button class="fopt" type="button" role="radio" aria-checked="true" data-v="">Any article<span class="fopt__n" data-n="review-all"></span></button>
+            <button class="fopt" type="button" role="radio" aria-checked="false" data-v="verified">Verified against official docs<span class="fopt__n" data-n="review-verified"></span></button>
           </div>
         </div>
         <div class="fgroup">
