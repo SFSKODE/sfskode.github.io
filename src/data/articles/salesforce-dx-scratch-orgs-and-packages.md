@@ -1,10 +1,22 @@
 ---
 title: "Salesforce DX: Scratch Orgs, Source Tracking and Unlocked Packages"
 description: "Set up Salesforce DX: project structure, scratch org definitions, a one-command setup script, unlocked packages with dependencies and a CI pipeline with checks."
-category: web-and-devops
+category: integrations-and-devops
 tags: [Salesforce DX, Scratch Orgs, Packaging, CI/CD, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-26
+contentType: tutorial
+outcome: "a repeatable scratch-org setup with source tracking and an unlocked package"
+objectives:
+  - "Treat Git as the source of truth and scratch orgs as disposable workspaces"
+  - "Use a definition file and a setup script to repeat an environment"
+  - "Version metadata in unlocked packages, and validate cheaply in CI first"
+prerequisites:
+  - text: "A simple Git workflow"
+    slug: git-workflow-salesforce-teams
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce DX Developer Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/"

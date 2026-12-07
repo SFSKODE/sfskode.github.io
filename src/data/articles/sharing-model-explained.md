@@ -6,6 +6,18 @@ tags: [Sharing, Security, Permission Sets]
 publishedAt: 2026-10-29
 updatedAt: 2026-11-15
 cover: /images/covers/sharing-model-explained.jpg
+contentType: security
+outcome: "a layered picture of who can see which records"
+objectives:
+  - "Separate object permissions from record access"
+  - "Start with a restrictive org-wide default and open up with roles, rules, manual sharing and teams"
+  - "Use Apex managed sharing for exceptions, and verify with Login As or UserRecordAccess"
+prerequisites:
+  - text: "Salesforce data model"
+    slug: salesforce-data-model-and-relationships
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Salesforce Security Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.securityImplGuide.meta/securityImplGuide/"

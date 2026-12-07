@@ -7,6 +7,18 @@ publishedAt: 2026-11-03
 updatedAt: 2026-11-26
 cover: /images/covers/bulkify-apex-triggers.jpg
 featured: true
+contentType: troubleshooting
+outcome: "a renewal trigger that stays under the governor limits with 200 records"
+objectives:
+  - "Explain why a trigger receives up to 200 records at a time and what that does to limits"
+  - "Collect Ids in a Set, query once, look up in a Map and write once"
+  - "Aggregate in the database, and prove bulk safety with Limits assertions"
+prerequisites:
+  - text: "Apex triggers from scratch"
+    slug: apex-triggers-from-scratch
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Apex Developer Guide: Execution Governors and Limits"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm"

@@ -6,6 +6,20 @@ tags: [Apex, Triggers, Architecture]
 publishedAt: 2026-10-26
 updatedAt: 2026-11-13
 cover: /images/covers/trigger-handler-pattern.jpg
+contentType: pattern
+outcome: "a one-trigger-per-object framework with switches, recursion guards and a testable context object"
+objectives:
+  - "Route by Trigger.operationType from a single handler"
+  - "Give automation three switches: a code switch, a custom permission and a Custom Metadata record"
+  - "Guard recursion by record Id and scope, and wrap Trigger.* in a context object so tests need no DML"
+prerequisites:
+  - text: "Apex triggers from scratch"
+    slug: apex-triggers-from-scratch
+  - text: "Bulkify your triggers"
+    slug: bulkify-apex-triggers
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Triggers (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm"

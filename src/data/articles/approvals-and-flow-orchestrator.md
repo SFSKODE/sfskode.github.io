@@ -5,6 +5,20 @@ category: salesforce-administration
 tags: [Approvals, Flow Orchestrator, Apex, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
+contentType: tutorial
+outcome: "a multi-step approval that Apex submits and decides, plus an Orchestrator flow, with tests"
+objectives:
+  - "Choose between an approval process and Flow Orchestrator"
+  - "Submit with ProcessSubmitRequest and decide with ProcessWorkitemRequest"
+  - "Test approvals as real users with System.runAs, routed to queues and manager fields"
+prerequisites:
+  - text: "Flow types"
+    slug: flow-types-screen-scheduled-autolaunched
+  - text: "Flow vs Apex"
+    slug: flow-vs-apex
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Salesforce Help: Approvals"
     url: "https://help.salesforce.com/s/articleView?id=sf.approvals_overview.htm"

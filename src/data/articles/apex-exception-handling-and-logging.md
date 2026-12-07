@@ -5,6 +5,18 @@ category: salesforce-development
 tags: [Apex, Exceptions, Logging, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
+contentType: tutorial
+outcome: "custom exceptions, savepoints and a platform-event logger that survives a rollback"
+objectives:
+  - "Catch only what you can handle and rethrow the rest"
+  - "Control what is saved with savepoints and partial-success DML"
+  - "Log through platform events so entries survive rollbacks, and test the failure paths"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Apex Developer Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/"

@@ -1,11 +1,20 @@
 ---
 title: "A Simple Git Workflow for Salesforce Teams"
 description: "Source-driven development with Git: branches, pull requests, scratch orgs, a pre-commit guard script, CODEOWNERS and keeping metadata merges easy."
-category: web-and-devops
+category: integrations-and-devops
 tags: [Git, DevOps, CI/CD, Salesforce CLI]
 publishedAt: 2026-11-05
 updatedAt: 2026-11-26
 cover: /images/covers/git-workflow-salesforce-teams.jpg
+contentType: tutorial
+outcome: "a feature-branch workflow with reviewed pull requests and automatic checks for a Salesforce team"
+objectives:
+  - "Treat Git as the source of truth and sandboxes as disposable workspaces"
+  - "Use short-lived feature branches, small commits and reviewed pull requests"
+  - "Route risky metadata to the right reviewers with CODEOWNERS, and protect main"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce DX Developer Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/"

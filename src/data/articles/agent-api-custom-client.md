@@ -6,6 +6,20 @@ tags: [Agentforce, Agent API, Integration, OAuth, Advanced]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/agent-api-custom-client.jpg
+contentType: tutorial
+outcome: "a tested Node backend that gets a token, opens an Agent API session, exchanges messages and ends the session"
+objectives:
+  - "Set up an External Client App and get a token for the Agent API"
+  - "Create a session, send messages and end it from a backend proxy"
+  - "Limit message size and rate, and keep secrets on the server"
+prerequisites:
+  - text: "OAuth flows and External Client Apps"
+    slug: oauth-flows-and-external-client-apps
+  - text: "Agentforce basics"
+    slug: agentforce-agent-actions-basics
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Get Started with the Agent API"
     url: "https://developer.salesforce.com/docs/ai/agentforce/guide/agent-api-get-started.html"

@@ -1,10 +1,22 @@
 ---
 title: "Data 360 (Formerly Data Cloud) Fundamentals: Streams, Data Model, Identity and Segments"
 description: "Understand Salesforce Data 360 (formerly Data Cloud): ingest streams, map the data model, resolve identities, build segments, with a runnable identity model."
-category: salesforce-development
+category: agentforce
 tags: [Data 360, Data Cloud, Data Model, Identity Resolution, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
+contentType: concept
+outcome: "an end-to-end picture of Data 360, from data streams to segments"
+objectives:
+  - "Follow data from streams into Data Lake Objects and the harmonised data model"
+  - "Explain how match rules and reconciliation rules drive identity resolution"
+  - "Test rules on a sample and review merges before trusting them"
+prerequisites:
+  - text: "Salesforce data model"
+    slug: salesforce-data-model-and-relationships
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Help: Data Cloud"
     url: "https://help.salesforce.com/s/articleView?id=sf.c360_a_data_cloud.htm"

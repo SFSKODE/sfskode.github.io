@@ -6,6 +6,20 @@ tags: [Future, Apex, Async, Mixed DML]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-13
 cover: /images/covers/future-methods-complete-guide.jpg
+contentType: decision
+outcome: "a clear rule for when @future still fits and how to migrate off it"
+objectives:
+  - "Write a future method: static, void, primitive parameters"
+  - "Use it for mixed DML and for a callout that must leave a trigger, knowing it gives no job Id or ordering"
+  - "Migrate to Queueable gradually and keep the existing tests"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+  - text: "Batch vs Queueable vs Future"
+    slug: batch-vs-queueable-vs-future
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Future Methods (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_invoking_future_methods.htm"

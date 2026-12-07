@@ -6,6 +6,15 @@ tags: [Apex, Classes, Beginner]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-26
 cover: /images/covers/apex-classes-zero-to-hero.jpg
+contentType: course
+outcome: "a B2B quote pricing service, built from your first class, with tests"
+objectives:
+  - "Write classes, methods, constructors, static members and interfaces"
+  - "Choose access modifiers, a sharing keyword and an access mode on purpose"
+  - "Query once per step, use maps and test the class"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Apex Developer Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/"

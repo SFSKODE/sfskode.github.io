@@ -1,11 +1,26 @@
 ---
 title: "External Services and Salesforce Connect: Integrating Without Writing Code"
 description: "Turn an OpenAPI spec into Flow actions with External Services, and show live external data with Salesforce Connect and a custom Apex adapter."
-category: salesforce-administration
+category: integrations-and-devops
 tags: [Integration, External Services, Salesforce Connect, Intermediate]
 publishedAt: 2026-11-09
-updatedAt: 2026-11-15
+updatedAt: 2026-12-02
 cover: /images/covers/external-services-and-salesforce-connect.jpg
+contentType: decision
+outcome: "a choice between External Services, Salesforce Connect and a custom Apex adapter"
+objectives:
+  - "Turn an OpenAPI spec into Flow actions with External Services"
+  - "Show external data live as __x objects with Salesforce Connect"
+  - "Choose by need, and plan timeouts and fault paths for a slow or unavailable partner"
+prerequisites:
+  - text: "Calling external APIs with Named Credentials"
+    slug: rest-callouts-named-credentials
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
+changelog:
+  - date: 2026-12-02
+    note: "Fixed the Apex adapter code: modifiers now read global override, the adapter classes are global, and an HTTP error throws DataSource.DataSourceException."
 sources:
   - title: "Salesforce Help: External Services"
     url: "https://help.salesforce.com/s/products/platform"
@@ -127,19 +142,19 @@ Now the custom Salesforce Connect adapter for the invoices. It has a provider, a
 ```apex
 global class BillingDataSourceProvider extends DataSource.Provider {
 
-    override global List<DataSource.AuthenticationCapability> getAuthenticationCapabilities() {
+    global override List<DataSource.AuthenticationCapability> getAuthenticationCapabilities() {
         return new List<DataSource.AuthenticationCapability>{
             DataSource.AuthenticationCapability.ANONYMOUS
         };
     }
 
-    override global List<DataSource.Capability> getCapabilities() {
+    global override List<DataSource.Capability> getCapabilities() {
         return new List<DataSource.Capability>{
             DataSource.Capability.ROW_QUERY
         };
     }
 
-    override global DataSource.Connection getConnection(DataSource.ConnectionParams params) {
+    global override DataSource.Connection getConnection(DataSource.ConnectionParams params) {
         return new BillingDataSourceConnection(params);
     }
 }
@@ -157,7 +172,7 @@ global class BillingDataSourceConnection extends DataSource.Connection {
     }
 
     // Describes the external object that will be created from this source.
-    override global List<DataSource.Table> sync() {
+    global override List<DataSource.Table> sync() {
         List<DataSource.Column> columns = new List<DataSource.Column>{
             DataSource.Column.text('ExternalId', 255),
             DataSource.Column.url('DisplayUrl'),
@@ -171,14 +186,14 @@ global class BillingDataSourceConnection extends DataSource.Connection {
     }
 
     // Called every time a user opens a list or related list.
-    override global DataSource.TableResult query(DataSource.QueryContext context) {
+    global override DataSource.TableResult query(DataSource.QueryContext context) {
         HttpRequest req = new HttpRequest();
         req.setEndpoint('callout:Billing_API/invoices?limit=100');
         req.setMethod('GET');
         req.setTimeout(8000);
         HttpResponse res = new Http().send(req);
         if (res.getStatusCode() != 200) {
-            throw new DataSource.OAuthTokenExpiredException(
+            throw new DataSource.DataSourceException(
                 'Billing service returned ' + res.getStatusCode());
         }
         return DataSource.TableResult.get(context, BillingRows.fromJson(res.getBody()));

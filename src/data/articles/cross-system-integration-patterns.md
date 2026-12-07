@@ -1,11 +1,23 @@
 ---
 title: "Cross-System Integration Patterns for Salesforce: Choosing the Right One"
 description: "Request-reply, fire-and-forget, batch sync, remote call-in and virtualization explained with working Apex and Node code for one order scenario."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Integration, Architecture, Intermediate]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-26
 cover: /images/covers/cross-system-integration-patterns.jpg
+contentType: decision
+outcome: "an integration pattern chosen from speed, volume, direction, data location and failure needs"
+objectives:
+  - "Choose among request-reply, events, Bulk API and Composite by asking five questions"
+  - "Give every request-reply call a timeout and a fallback"
+  - "Design for idempotency, visibility, least privilege and monitoring"
+prerequisites:
+  - text: "Salesforce APIs map"
+    slug: salesforce-apis-map
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Integration Patterns (Salesforce Architects)"
     url: "https://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns"

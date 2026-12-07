@@ -4,9 +4,21 @@ description: "A practical decision framework for Flow and Apex, with a lead-scor
 category: salesforce-administration
 tags: [Flows, Apex, Architecture]
 publishedAt: 2026-10-27
-updatedAt: 2026-11-15
+updatedAt: 2026-12-04
 cover: /images/covers/flow-vs-apex.jpg
 featured: true
+contentType: decision
+outcome: "a way to decide between Flow and Apex for a requirement"
+objectives:
+  - "Start with Flow and name the limit, performance or maintainability reason before moving to Apex"
+  - "Let Flow own the process and call an invocable Apex action for the hard part"
+  - "Keep an inventory of automation per object"
+reviewLevel: scanned
+reviewedOn: 2026-12-04
+codeChecks: [syntax]
+changelog:
+  - date: 2026-12-04
+    note: "Replaced the empty \"external system\" section with a decision tree, a criteria table and six worked scenarios."
 sources:
   - title: "Salesforce Flow (Salesforce Help)"
     url: "https://help.salesforce.com/s/products/platform"
@@ -20,18 +32,14 @@ Salesforce has announced end of support for Workflow Rules and Process Builder a
 
 Orchard Software (a fictional company) wants every new Lead to get a score from 0 to 100. The score depends on company size, industry, whether the email is a free mail domain, and how many past leads from the same company converted. An admin wants to own the process (who gets notified, what happens to hot leads), but the scoring formula needs a query and some arithmetic that would make a Flow messy. The score must be correct when 200 leads are imported at once.
 
-## Before you start: setup
-
-### In Salesforce
+## Before you start
 
 1. Create custom fields on Lead: `Score__c` (number, 3 digits, 0 decimals) and `Score_Reason__c` (text 255).
 2. Create a custom metadata type `Scoring_Rule__mdt` with fields `Industry__c` (text) and `Points__c` (number), and add a few records such as Energy with 20 points. This avoids hard-coded values.
 3. Create a permission set that grants edit on the two Lead fields and access to the Apex class `LeadScoreAction`. Assign it to the users or automation context that need it.
 4. Do the work in a sandbox or scratch org. Flows are deployed as metadata, so you can build in Flow Builder and retrieve the XML afterwards.
 
-### In the external system
-
-Nothing is required. If you later score from an external service, add a Named Credential and call it from the same Apex action, as described in the callouts articles.
+Nothing outside Salesforce is needed. If you later score from an external service, add a Named Credential and call it from the same Apex action, as described in the callouts articles.
 
 ## How it works
 
@@ -52,6 +60,38 @@ Choose Apex when:
 - Performance under high volume is critical and measured.
 
 **Rule of thumb:** build with Flow first. Move to Apex when you can name a concrete limit, performance need or maintainability reason, and document why.
+
+### Decision tree
+
+Ask the questions in this order and stop at the first answer that settles it:
+
+1. **Does a person need screens, approvals or a schedule an admin will adjust?** Use Flow.
+2. **Can the logic be written as a handful of conditions and record updates?** Use Flow.
+3. **Does it need loops over large collections, recursion, custom data structures or an algorithm you want to unit-test line by line?** Use an Apex action. Call it from a Flow if an admin owns the surrounding process.
+4. **Is it a reusable service called from Flow, LWC, an API and a trigger?** Use Apex, and expose it to Flow as an invocable action.
+5. **Do you need fine control over savepoints, partial success or custom error handling?** Use Apex.
+6. **Still unsure?** Start with Flow, measure, and move the hard part to Apex when you can name the reason.
+
+### Decision criteria at a glance
+
+| Criterion | Flow is the better fit when | Apex is the better fit when |
+|---|---|---|
+| Who maintains it | An admin owns the process | A developer owns it and it has code review |
+| Complexity | A few branches and updates | Algorithms, recursion, heavy collections |
+| Volume | Normal record volumes | Very large volumes where you have measured the cost |
+| Transaction control | Defaults are fine | You need savepoints, partial success or custom rollback |
+| Testing | Flow tests and manual checks are enough | You want fast, repeatable unit tests with assertions |
+| Reuse | One process uses it | Flow, LWC, APIs and triggers all call it |
+| Change speed | Frequent business changes | Stable rules that change through releases |
+
+### Worked scenarios
+
+- **Assign new cases to a queue by product and priority.** Flow. It is a handful of conditions, and an admin will change the rules.
+- **Score every lead from several weighted rules.** Flow for the process, plus one invocable Apex action for the calculation. That is the example in this article.
+- **Recalculate a roll-up across millions of child rows each night.** Apex (Batch). The volume and the need to control chunking decide it.
+- **Collect a return request through a guided form.** Screen flow. A person is clicking through it.
+- **Keep two objects in sync with rollback if the second update fails.** Apex, because you need explicit savepoint and error handling.
+- **Notify the owner when a high-value opportunity goes stale.** Scheduled flow. It needs no code.
 
 A combined pattern gets the best of both. The Flow decides *when* and *what next*, and an **invocable Apex action** does the calculation. An invocable method receives a list, so one Flow interview for 200 records calls Apex once with 200 requests, not 200 times.
 

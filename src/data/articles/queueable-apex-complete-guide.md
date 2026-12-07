@@ -6,6 +6,18 @@ tags: [Queueable, Apex, Async, Advanced]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-13
 cover: /images/covers/queueable-apex-complete-guide.jpg
+contentType: tutorial
+outcome: "a chained Queueable job with a finalizer, callouts and retry delays"
+objectives:
+  - "Queue a job that accepts rich data and returns an Id"
+  - "Add Database.AllowsCallouts and order the work as callouts first, DML last"
+  - "Chain in small chunks and attach a Finalizer first thing in execute"
+prerequisites:
+  - text: "Batch vs Queueable vs Future"
+    slug: batch-vs-queueable-vs-future
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Queueable Apex (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_queueing_jobs.htm"

@@ -6,6 +6,18 @@ tags: [Apex, Testing, Mocking]
 publishedAt: 2026-10-23
 updatedAt: 2026-11-14
 cover: /images/covers/apex-test-classes-best-practices.jpg
+contentType: course
+outcome: "a test suite for a case-escalation flow with factories, bulk, mock, permission and limit tests"
+objectives:
+  - "Create your own data with a factory and decide when DML happens"
+  - "Put outside dependencies behind an interface for the Stub API, and use HttpCalloutMock for callouts"
+  - "Cover bulk, negative and security cases, and assert async results after Test.stopTest()"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Testing Apex (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing.htm"

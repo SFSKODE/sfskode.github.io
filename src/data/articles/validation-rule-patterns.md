@@ -6,6 +6,18 @@ tags: [Validation Rules, Formulas, Data Quality, Apex]
 publishedAt: 2026-10-30
 updatedAt: 2026-11-13
 cover: /images/covers/validation-rule-patterns.jpg
+contentType: pattern
+outcome: "a set of validation rules with bypass switches and an Apex backup for what formulas cannot see"
+objectives:
+  - "Write each condition as “what is wrong?”, with one scenario per rule"
+  - "Use ISNEW() and ISCHANGED(), and put two bypass switches in front of every rule"
+  - "Use Apex addError for what a formula cannot see, and test both layers with real saves"
+prerequisites:
+  - text: "Salesforce data model"
+    slug: salesforce-data-model-and-relationships
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Validation Rules (Salesforce Help)"
     url: "https://help.salesforce.com/s/products/platform"

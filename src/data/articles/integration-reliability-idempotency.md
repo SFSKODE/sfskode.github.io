@@ -1,11 +1,23 @@
 ---
 title: "Reliable Integrations: Idempotency, Retries, Ordering and Error Handling"
 description: "Design integrations that survive failures: external IDs, stale-message checks, dead-letter records, retry scheduling and reconciliation, with full tested code."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Integration, Architecture, Advanced, Reliability]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-15
 cover: /images/covers/integration-reliability-idempotency.jpg
+contentType: pattern
+outcome: "an integration design that survives duplicated, delayed and reordered messages"
+objectives:
+  - "Write idempotently with External IDs and order messages with versions"
+  - "Keep failed messages with their payload, status and next attempt time"
+  - "Back off between retries, stop after a limit and reconcile on a schedule"
+prerequisites:
+  - text: "Safe retries in integrations"
+    slug: idempotent-retries-timeouts-and-external-ids
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Integration Patterns (Salesforce Architects)"
     url: "https://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns"

@@ -1,11 +1,23 @@
 ---
 title: "Composite API Guide: Composite, Batch, Tree and sObject Collections"
 description: "Cut round trips and keep related changes together: the four REST composite resources with JSON examples, a tested Node helper and limits."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Composite API, REST API, Integration, Intermediate]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/composite-api-guide.jpg
+contentType: reference
+outcome: "the right Composite resource for a job, with requests that reference earlier results"
+objectives:
+  - "Pick composite, batch, tree or sObject collections to fit the shape of the work"
+  - "Use references and allOrNone in /composite"
+  - "Inspect every subrequest result, and combine with External IDs so retries are safe"
+prerequisites:
+  - text: "REST API from zero"
+    slug: rest-api-first-calls
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "REST API Developer Guide: Composite resources"
     url: "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/resources_composite.htm"

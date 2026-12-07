@@ -1,11 +1,23 @@
 ---
 title: "LWC State Managers: Share Reactive State with defineState and fromContext"
 description: "Replace prop drilling and event chains with an LWC state manager: atoms, computed values, actions, fromContext sharing, async loading, and tests that run in Node."
-category: react-and-salesforce
+category: salesforce-development
 tags: [LWC, State Management, defineState, Reactivity, Frontend]
 publishedAt: 2026-11-27
 updatedAt: 2026-11-27
 cover: /images/covers/lwc-state-managers-share-reactive-state.jpg
+contentType: concept
+outcome: "a state manager module that a whole component tree shares without events or properties"
+objectives:
+  - "Define atoms, computed values and actions with defineState"
+  - "Let descendants call fromContext(definition) instead of passing properties or events"
+  - "Keep the manager free of Salesforce and DOM imports so it is easy to test"
+prerequisites:
+  - text: "LWC communication and data patterns"
+    slug: lwc-communication-and-data-patterns
+reviewLevel: verified
+reviewedOn: 2026-11-27
+codeChecks: [syntax, lwc-compiler, node-tests]
 sources:
   - title: "Lightning Web Components Guide: Manage State Across LWC Components with State Managers"
     url: "https://developer.salesforce.com/docs/platform/lwc/guide/state-management.html"

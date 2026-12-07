@@ -1,11 +1,23 @@
 ---
 title: "Safe Retries in Integrations: Timeouts, Duplicates and External IDs"
 description: "Handle the timeout where the other side actually succeeded: idempotency keys, external IDs, a request ledger, retry classification and tests in Apex and Node."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Integration, Retries, Idempotency, External ID, Apex]
 publishedAt: 2026-11-18
 updatedAt: 2026-11-18
 cover: /images/covers/idempotent-retries-timeouts-and-external-ids.jpg
+contentType: pattern
+outcome: "an outbound call that can be retried safely after a timeout"
+objectives:
+  - "Treat a timeout as unknown, not as failed"
+  - "Choose the idempotency key from the business operation and send the same key on every retry"
+  - "Write a ledger row before calling out, retry with backoff and a cap, and use External IDs for inbound data"
+prerequisites:
+  - text: "Calling external APIs with Named Credentials"
+    slug: rest-callouts-named-credentials
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Apex Developer Guide: Callouts"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/"

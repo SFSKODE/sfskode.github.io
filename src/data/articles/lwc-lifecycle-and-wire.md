@@ -6,6 +6,15 @@ tags: [LWC, JavaScript, Wire]
 publishedAt: 2026-10-25
 updatedAt: 2026-11-26
 cover: /images/covers/lwc-lifecycle-and-wire.jpg
+contentType: tutorial
+outcome: "a component that starts work in connectedCallback, undoes it in disconnectedCallback and reads data with @wire"
+objectives:
+  - "Name the lifecycle order and where errorCallback fits"
+  - "Use @wire for reactive reads and imperative Apex for actions and writes"
+  - "Guard renderedCallback and handle every error shape"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler]
 sources:
   - title: "Lightning Web Components Developer Guide"
     url: "https://developer.salesforce.com/docs/platform/lwc/overview"

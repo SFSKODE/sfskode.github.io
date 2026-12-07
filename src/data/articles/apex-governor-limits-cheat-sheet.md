@@ -7,6 +7,18 @@ publishedAt: 2026-10-20
 updatedAt: 2026-11-26
 cover: /images/covers/apex-governor-limits-cheat-sheet.jpg
 featured: true
+contentType: reference
+outcome: "the per-transaction limits you hit most, and a renewal engine that measures itself"
+objectives:
+  - "Tell synchronous limits from asynchronous ones"
+  - "Read Limits.getX() and Limits.getLimitX() to measure and to decide"
+  - "Prove bulk safety with a 200-record test that asserts query and DML counts"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Execution Governors and Limits (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm"

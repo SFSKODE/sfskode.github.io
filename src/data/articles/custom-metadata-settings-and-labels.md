@@ -1,10 +1,22 @@
 ---
 title: "Custom Metadata Types, Custom Settings and Custom Labels: Configuration Without Code Changes"
 description: "Choose between custom metadata, custom settings and custom labels, deploy configuration, read it in Apex and LWC, and test code that depends on it."
-category: salesforce-development
+category: salesforce-administration
 tags: [Custom Metadata, Custom Settings, Custom Labels, Apex, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
+contentType: decision
+outcome: "a choice between custom metadata, custom settings and custom labels for each kind of configuration"
+objectives:
+  - "Match each tool to its job: deployable configuration, per-user or per-profile values, translatable text"
+  - "Read configuration without spending SOQL queries, and inject values so tests are stable"
+  - "Keep secrets out of all three and use Named Credentials instead"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler]
 sources:
   - title: "Custom Metadata Types Implementation Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.custMetadata.meta/custMetadata/"

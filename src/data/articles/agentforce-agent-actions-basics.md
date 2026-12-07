@@ -4,8 +4,20 @@ description: "A mental model for designing an Agentforce agent, with a worked or
 category: agentforce
 tags: [Agentforce, Agent Actions, Prompt Builder]
 publishedAt: 2026-10-31
-updatedAt: 2026-11-26
+updatedAt: 2026-12-02
 cover: /images/covers/agentforce-agent-actions-basics.jpg
+contentType: concept
+outcome: "a written agent design (subagents, instructions and actions) checked by a linter you can run"
+objectives:
+  - "Explain how topics (subagents), instructions and actions divide the work"
+  - "Write an agent design down and lint it before building"
+  - "Enforce rules in code and return the same message for not found and not yours"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
+changelog:
+  - date: 2026-12-02
+    note: "Made clear that the email check is a demo lookup, not authentication, and linked to the identity guidance."
 sources:
   - title: "Legacy Guide: Agentforce Reasoning, Subagents, Instructions, and Actions"
     url: "https://www.salesforce.com/agentforce/legacy-guide/"
@@ -22,6 +34,8 @@ Before building your first agent, it helps to have a clear mental model. Agentfo
 ## The business scenario
 
 Pinecrest Outfitters (a fictional retailer) wants an agent that tells customers where their order is. Before anyone configures anything, the team wants a written design: what the agent will handle, how it should behave, and exactly which actions it may run. They also want a way to catch common design mistakes, such as one huge topic or an action that changes data before the conversation has been tested.
+
+> **Demo scope.** The order lookup in this article asks for an order number and an email and compares the two. That shows where a deterministic check belongs (in code, not in instructions), but it is not customer authentication. Read [Identity and least privilege](/articles/agentforce-zero-to-first-agent/#identity-and-least-privilege) before you use the pattern with real customers.
 
 ## Before you start: setup
 
@@ -341,6 +355,7 @@ That is why descriptions matter so much: for the model they are the documentatio
 - **Giving write access too early.** Ship read-only first and add writes after testing.
 - **Skipping off-topic tests.** Ask questions the agent should refuse and confirm that it does.
 - **Doing validation in instructions.** Put it in Apex or Flow where it is deterministic.
+- **Treating an email address as proof of identity.** Anyone who knows an address can type it. The lookup in this article is a teaching device. For real customers, tie the action to a verified identity (see [Identity and least privilege](/articles/agentforce-zero-to-first-agent/#identity-and-least-privilege)).
 - **Technical action names.** Use plain names and descriptions the model can understand.
 
 ## Key takeaways
@@ -349,6 +364,7 @@ That is why descriptions matter so much: for the model they are the documentatio
 - Narrow and specific beats broad and vague.
 - Write the design down and lint it before building.
 - Enforce rules in code, and return identical messages for "not found" and "not yours".
+- The email comparison here is a demo lookup, not authentication. A real service needs a verified customer identity, a least-privilege agent user and scoped queries. See [Identity and least privilege](/articles/agentforce-zero-to-first-agent/#identity-and-least-privilege).
 - Verify setup details in the official documentation, since the product evolves quickly.
 
 ## Where to go next

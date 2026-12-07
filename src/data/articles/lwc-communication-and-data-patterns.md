@@ -6,6 +6,18 @@ tags: [LWC, JavaScript, Intermediate]
 publishedAt: 2026-11-12
 updatedAt: 2026-11-26
 cover: /images/covers/lwc-communication-and-data-patterns.jpg
+contentType: decision
+outcome: "the right communication and data pattern for a tree of components"
+objectives:
+  - "Use @api downwards, custom events upwards and message channels sideways"
+  - "Read with @wire, write with updateRecord or imperative Apex, and refreshApex after a change"
+  - "Debounce inputs, clean up subscriptions and test events with Jest"
+prerequisites:
+  - text: "LWC lifecycle and the wire service"
+    slug: lwc-lifecycle-and-wire
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler]
 sources:
   - title: "Lightning Web Components Developer Guide"
     url: "https://developer.salesforce.com/docs/platform/lwc/overview"

@@ -4,8 +4,25 @@ description: "Build reliable agent actions: bulk-safe invocable Apex with clear 
 category: agentforce
 tags: [Agentforce, Agent Actions, Apex, Flows, Intermediate]
 publishedAt: 2026-11-10
-updatedAt: 2026-11-26
+updatedAt: 2026-12-02
 cover: /images/covers/agentforce-actions-apex-flow.jpg
+contentType: tutorial
+outcome: "bulk-safe Apex and Flow actions with clear descriptions, a fault path and tests"
+objectives:
+  - "Write invocable Apex that is bulk-safe, runs in user mode and returns errors instead of throwing"
+  - "Validate and deduplicate in code so a write action is safe to repeat"
+  - "Build a Flow action with a fault path and clear output variables"
+prerequisites:
+  - text: "Agentforce basics"
+    slug: agentforce-agent-actions-basics
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
+changelog:
+  - date: 2026-12-02
+    note: "Made clear that the email check is a demo lookup, not authentication, and linked to the identity guidance."
 sources:
   - title: "Legacy Guide: Agentforce Reasoning, Subagents, Instructions, and Actions"
     url: "https://www.salesforce.com/agentforce/legacy-guide/"
@@ -22,6 +39,8 @@ Actions are how an agent does real work. Per Salesforce's guide, each action has
 ## The business scenario
 
 Summit Outdoor (a fictional retailer) has a support agent. Customers ask "where is my order?" and "I want to return it". The first needs a read-only lookup. The second must create a return Case, but only for an order that was delivered within 30 days, and never twice for the same order. A third need is a Flow that an admin maintains: tell the customer the closest store that has an item. The team wants all three to be safe when the model calls them repeatedly or with odd inputs.
+
+> **Demo scope.** The order and return actions below identify a customer by order number plus email. That is a teaching device, not authentication, and the actions are written for a sandbox. Before you use the pattern for real customers, read [Identity and least privilege](/articles/agentforce-zero-to-first-agent/#identity-and-least-privilege).
 
 ## Before you start: setup
 
@@ -478,6 +497,7 @@ The Flow works the same way from the agent's side: its input variable becomes an
 - **Vague descriptions.** The model decides from them. Write plain, specific text.
 - **Write actions with no idempotency.** Retries create duplicates. Check for an existing record first.
 - **Over-sharing data.** Return only what the agent needs to say.
+- **Treating the email check as authentication.** The order number plus email comparison in this article is a demo lookup. Anyone who knows both strings passes it. For real customers, bind the action to a verified identity and a least-privilege agent user (see [Identity and least privilege](/articles/agentforce-zero-to-first-agent/#identity-and-least-privilege)).
 
 ## Key takeaways
 
@@ -486,6 +506,7 @@ The Flow works the same way from the agent's side: its input variable becomes an
 - Validate and deduplicate in code, especially for actions that change data.
 - Use Flow for admin-maintained logic, with a fault path and clear output variables.
 - Ship read-only actions first, then writes, and test with varied phrasing.
+- The email check in this article is a demo shortcut, not authentication. Production actions need verified identity, least privilege and scoped queries.
 
 ## Where to go next
 

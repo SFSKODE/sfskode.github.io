@@ -6,6 +6,18 @@ tags: [Agentforce, Slack, Microsoft Teams, Channels, Intermediate]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/agentforce-channels-overview.jpg
+contentType: decision
+outcome: "a channel choice and launch checklist for an agent, validated by code"
+objectives:
+  - "Match an agent to Slack, Teams, websites, custom apps, MCP clients or Lightning"
+  - "Decide identity and permissions for each channel"
+  - "Run a launch-readiness check and pilot internally before widening"
+prerequisites:
+  - text: "Agentforce basics"
+    slug: agentforce-agent-actions-basics
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Agentforce in Slack: custom Slack actions"
     url: "https://docs.slack.dev/ai/customizing-agentforce-agents-with-custom-slack-actions"

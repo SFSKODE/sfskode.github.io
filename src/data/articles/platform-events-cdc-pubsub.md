@@ -1,11 +1,25 @@
 ---
 title: "Platform Events, Change Data Capture and the Pub/Sub API"
 description: "Build event-driven integration end to end: define and publish platform events, subscribe safely with retries, use CDC, and read events from outside."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Platform Events, CDC, Pub/Sub API, Integration, Advanced]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-26
 cover: /images/covers/platform-events-cdc-pubsub.jpg
+contentType: concept
+outcome: "a choice between platform events, Change Data Capture and the Pub/Sub API, with an idempotent subscriber"
+objectives:
+  - "Tell business-fact events from record-change events"
+  - "Treat delivery as at-least-once and make subscribers idempotent"
+  - "Use a replay id from the Pub/Sub API and plan reconciliation for long outages"
+prerequisites:
+  - text: "Cross-system integration patterns"
+    slug: cross-system-integration-patterns
+  - text: "Salesforce APIs map"
+    slug: salesforce-apis-map
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Platform Events Developer Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.platform_events.meta/platform_events/"

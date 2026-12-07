@@ -6,6 +6,18 @@ tags: [React, Hooks, Intermediate]
 publishedAt: 2026-11-11
 updatedAt: 2026-11-16
 cover: /images/covers/react-hooks-in-depth.jpg
+contentType: concept
+outcome: "a working grasp of effects, refs, memoization and custom hooks"
+objectives:
+  - "Synchronize with the outside world in useEffect, and clean up"
+  - "List everything an effect reads in its dependency array"
+  - "Memoize only for measured cost, and share logic with custom hooks"
+prerequisites:
+  - text: "React from zero"
+    slug: react-fundamentals-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "React: Synchronizing with Effects"
     url: "https://react.dev/learn/synchronizing-with-effects"

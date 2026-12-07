@@ -6,6 +6,18 @@ tags: [Flows, Automation, Best Practices]
 publishedAt: 2026-10-28
 updatedAt: 2026-11-15
 cover: /images/covers/record-triggered-flow-best-practices.jpg
+contentType: pattern
+outcome: "record-triggered flows with tight entry conditions, fault paths and tests"
+objectives:
+  - "Choose before save for same-record updates and after save for related records and actions"
+  - "Use entry conditions with Is Changed to prevent reruns"
+  - "Keep queries and DML out of loops, and test with one record, 200 records and a normal user"
+prerequisites:
+  - text: "Flow types"
+    slug: flow-types-screen-scheduled-autolaunched
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Salesforce Flow (Salesforce Help)"
     url: "https://help.salesforce.com/s/products/platform"

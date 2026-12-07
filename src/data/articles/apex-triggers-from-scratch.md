@@ -6,6 +6,18 @@ tags: [Apex, Triggers, Beginner]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-13
 cover: /images/covers/apex-triggers-from-scratch.jpg
+contentType: tutorial
+outcome: "a bulk-safe lead and opportunity trigger for a sales-ops team"
+objectives:
+  - "Name the seven trigger events and route them with Trigger.operationType"
+  - "Choose before or after, and use the context variables that exist for each event"
+  - "Reject records with addError and update related records in bulk"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Triggers (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm"

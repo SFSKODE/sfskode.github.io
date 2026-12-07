@@ -6,6 +6,18 @@ tags: [React, Hooks, State]
 publishedAt: 2026-11-04
 updatedAt: 2026-11-16
 cover: /images/covers/react-state-and-reducers.jpg
+contentType: decision
+outcome: "a choice between useState, useReducer and Context for each piece of state"
+objectives:
+  - "Use useState for simple values, useReducer for rules and Context for delivery"
+  - "Write a reducer as a pure function and unit-test it"
+  - "Memoize context values and split contexts by update frequency"
+prerequisites:
+  - text: "React from zero"
+    slug: react-fundamentals-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "React: State, a component's memory"
     url: "https://react.dev/learn/state-a-components-memory"

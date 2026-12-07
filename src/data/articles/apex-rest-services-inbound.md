@@ -1,11 +1,25 @@
 ---
 title: "Building Custom Apex REST Services for Inbound Integrations"
 description: "Expose your own REST endpoint with @RestResource: idempotent upserts, validation, versioned URLs, security, partner setup and full tests."
-category: salesforce-development
+category: integrations-and-devops
 tags: [REST API, Apex, Integration, Intermediate]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-26
 cover: /images/covers/apex-rest-services-inbound.jpg
+contentType: tutorial
+outcome: "a versioned @RestResource endpoint with idempotent upserts, validation and tests"
+objectives:
+  - "Parse, validate, then act, and return status codes that match the outcome"
+  - "Upsert on an External ID and wrap multi-record changes in a savepoint"
+  - "Run the service as a least-privilege integration user"
+prerequisites:
+  - text: "REST API from zero"
+    slug: rest-api-first-calls
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Apex REST (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_rest.htm"

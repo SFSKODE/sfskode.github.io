@@ -6,6 +6,15 @@ tags: [React, JavaScript, Beginner]
 publishedAt: 2026-11-11
 updatedAt: 2026-11-26
 cover: /images/covers/react-fundamentals-zero-to-hero.jpg
+contentType: course
+outcome: "your first React components, with props, state and events"
+objectives:
+  - "Write components as functions that return JSX"
+  - "Pass props down, and treat state as memory that triggers a re-render"
+  - "Build controlled inputs without mutating state"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "React Documentation: Learn React"
     url: "https://react.dev/learn"

@@ -6,6 +6,22 @@ tags: [Apex, Triggers, Advanced, Architecture]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-13
 cover: /images/covers/apex-triggers-advanced.jpg
+contentType: course
+outcome: "an order-to-cash trigger design that copes with save order, re-entry, async handoff and partial failure"
+objectives:
+  - "Place your trigger in the order of execution and predict what it sees"
+  - "Guard re-entry with a static set keyed on step, Id and value"
+  - "Hand callouts and setup-object DML to a Queueable, and report partial failures"
+prerequisites:
+  - text: "Apex triggers from scratch"
+    slug: apex-triggers-from-scratch
+  - text: "Bulkify your triggers"
+    slug: bulkify-apex-triggers
+  - text: "One trigger per object"
+    slug: trigger-handler-pattern
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Triggers and Order of Execution (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm"

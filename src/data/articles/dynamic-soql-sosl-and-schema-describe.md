@@ -6,6 +6,20 @@ tags: [SOQL, SOSL, Apex, Schema, Advanced]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
 cover: /images/covers/dynamic-soql-sosl-and-schema-describe.jpg
+contentType: tutorial
+outcome: "a runtime query builder that resists injection and runs in user mode"
+objectives:
+  - "Bind values and allow-list object and field names"
+  - "Use Schema describe to learn which objects, fields and types exist at runtime"
+  - "Tell SOSL from SOQL, and write tests for the attack cases"
+prerequisites:
+  - text: "SOQL best practices"
+    slug: soql-best-practices
+  - text: "Apex security and user mode"
+    slug: apex-security-and-user-mode
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "SOQL and SOSL Reference"
     url: "https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/"

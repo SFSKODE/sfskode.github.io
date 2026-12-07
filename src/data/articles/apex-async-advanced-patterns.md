@@ -6,6 +6,20 @@ tags: [Apex, Async, Advanced, Architecture, Batch Apex, Queueable]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-26
 cover: /images/covers/apex-async-advanced-patterns.jpg
+contentType: decision
+outcome: "a way to choose, chain and harden background jobs so a failure is never silent"
+objectives:
+  - "Process in small slices with chained queueables and finalizers"
+  - "Make every step safe to repeat, and retry with growing delays and a hard stop"
+  - "Alert through a platform event and watch AsyncApexJob"
+prerequisites:
+  - text: "Batch vs Queueable vs Future"
+    slug: batch-vs-queueable-vs-future
+  - text: "Queueable Apex"
+    slug: queueable-apex-complete-guide
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Asynchronous Apex (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_async_overview.htm"

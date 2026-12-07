@@ -4,9 +4,21 @@ description: "A staged learning path from data model to Agentforce, with a start
 category: salesforce-development
 tags: [Roadmap, Beginner, Career]
 publishedAt: 2026-11-12
-updatedAt: 2026-11-26
+updatedAt: 2026-12-04
 cover: /images/covers/salesforce-developer-learning-roadmap.jpg
 featured: true
+contentType: course
+outcome: "a staged learning path with a practice project at each stage"
+objectives:
+  - "Learn in stages and finish a practice project at each one"
+  - "Use the deploy, test, commit loop from day one"
+  - "Track your progress and teach what you learn"
+reviewLevel: scanned
+reviewedOn: 2026-12-04
+codeChecks: [syntax, node-tests]
+changelog:
+  - date: 2026-12-04
+    note: "Added stage checkpoints (when to start, when you are done) and a link to the Learn page, where progress is saved in your browser."
 sources:
   - title: "Trailhead"
     url: "https://trailhead.salesforce.com/"
@@ -55,6 +67,23 @@ Learn in stages, and finish a practice project before you move on. Reading witho
 **Stage 6: Modern UI architecture.** Multi-Framework, the Data SDK, Microfrontends and the [decision guide](/articles/choosing-lwc-multiframework-microfrontends/). Project: a React UIBundle for employees plus a microfrontend widget on a record page.
 
 **Stage 7: DevOps and quality.** [Git workflow](/articles/git-workflow-salesforce-teams/), [CI with GitHub Actions](/articles/github-actions-salesforce-ci/), [release preparation](/articles/preparing-for-salesforce-releases/) and [security with user mode](/articles/apex-security-and-user-mode/).
+
+### Stage checkpoints
+
+Do not move on because time has passed. Move on when you can tick the checkpoint. The time ranges above are estimates for a few hours of study a week. Adjust them to your own pace.
+
+| # | Stage | You are ready to start when | You are done when |
+|:-:|---|---|---|
+| 0 | Foundations | You have a Developer Edition org and can log in. | You built the two-object app with a Flow and a report, and a second non-admin user can only see what you intended. |
+| 1 | Apex basics | You can describe objects, fields and relationships without notes. | Your trigger rule works with a bulk test of 200 records and meaningful assertions. |
+| 2 | Async Apex | You can write and test a trigger and a class. | A nightly batch cleans data and emails a summary, and you can explain why you chose Batch over Queueable. |
+| 3 | Front end | You can call Apex from a client. | The same account list runs as an LWC and as a React app. |
+| 4 | Integrations | You know async Apex and basic OAuth. | Accounts sync with an external system using idempotent upserts, and a reconciliation job finds nothing missing. |
+| 5 | Agentforce | You can write secure Apex and understand permissions. | The order-status agent passes your written test set, including the refusal and prompt-injection cases. |
+| 6 | Modern UI | You have built both an LWC and a React app. | An employee React UIBundle and a record-page microfrontend widget both work. |
+| 7 | DevOps and quality | You keep your project in Git. | A pull request runs validation and tests in CI before any deployment. |
+
+Progress is saved only in your own browser. Open the [Learn page](/learn/) to pick a path, mark lessons complete and continue where you stopped. No account is needed.
 
 ## Basic example
 

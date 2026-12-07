@@ -6,6 +6,20 @@ tags: [Batch Apex, Apex, Async, Advanced]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-13
 cover: /images/covers/batch-apex-complete-guide.jpg
+contentType: course
+outcome: "a stateful, chained Batch Apex job that reports its own result"
+objectives:
+  - "Write start, execute and finish, and pick a scope size"
+  - "Keep totals with Database.Stateful and inspect every partial-success DML result"
+  - "Report with AsyncApexJob, email or a platform event, and chain from finish"
+prerequisites:
+  - text: "Apex governor limits"
+    slug: apex-governor-limits-cheat-sheet
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Using Batch Apex (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_batch.htm"

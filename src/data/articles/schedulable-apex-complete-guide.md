@@ -6,6 +6,20 @@ tags: [Schedulable, Apex, Async, Beginner, Advanced]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-13
 cover: /images/covers/schedulable-apex-complete-guide.jpg
+contentType: reference
+outcome: "a scheduled class with a fixed cron expression, an idempotent installer and monitoring"
+objectives:
+  - "Keep execute thin and hand the work to Batch or Queueable"
+  - "Use one fixed cron expression and an idempotent installer"
+  - "Guard against overlap and verify the schedule with the CronTrigger record"
+prerequisites:
+  - text: "Batch Apex"
+    slug: batch-apex-complete-guide
+  - text: "Queueable Apex"
+    slug: queueable-apex-complete-guide
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Apex Scheduler (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_scheduler.htm"

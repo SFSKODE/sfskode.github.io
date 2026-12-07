@@ -4,8 +4,25 @@ description: "Stop lost updates and lock errors in Apex: use FOR UPDATE correctl
 category: salesforce-development
 tags: [Apex, Record Locking, FOR UPDATE, Concurrency, Advanced]
 publishedAt: 2026-11-27
-updatedAt: 2026-11-27
+updatedAt: 2026-12-04
 cover: /images/covers/apex-record-locking-for-update-and-contention.jpg
+contentType: troubleshooting
+outcome: "a transfer routine that never overdraws a credit line and retries lock failures safely"
+objectives:
+  - "Explain a lost update and how a row lock prevents it"
+  - "Use FOR UPDATE, take several locks in a safe order and group child rows by parent"
+  - "Retry only lock failures, and only a few times"
+prerequisites:
+  - text: "Apex governor limits"
+    slug: apex-governor-limits-cheat-sheet
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: verified
+reviewedOn: 2026-11-27
+codeChecks: [syntax, node-tests]
+changelog:
+  - date: 2026-12-04
+    note: "Added a step-by-step timeline of the lost update, labels for each kind of example, a \"what the tests prove and do not prove\" table and a production checklist. These restate points already in the sources and were not re-compared line by line."
 sources:
   - title: "Apex Developer Guide: Locking Statements"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexref/langCon_apex_locking_statements.htm"
@@ -41,6 +58,18 @@ Crestline Lending (a fictional lender) has a `Credit_Line__c` object with an `Av
 
 ## How it works
 
+**The lost update, step by step.** A credit line has 100 available. Ana reserves 70 and Ben reserves 50 at almost the same moment. Both are allowed to be refused, but not both approved, because 70 + 50 is more than 100.
+
+| Step | Without a lock | With `FOR UPDATE` |
+|---|---|---|
+| 1 | Ana reads 100. | Ana reads 100 and locks the row. |
+| 2 | Ben reads 100. | Ben asks for the row and waits. |
+| 3 | Ana checks 100 ≥ 70 and saves 30. | Ana checks 100 ≥ 70, saves 30 and commits. The lock is released. |
+| 4 | Ben checks 100 ≥ 50 (stale) and saves 50. | Ben's query now returns 30. |
+| 5 | **Result: 50 available, but 120 was reserved.** Ana's update is lost. | Ben checks 30 ≥ 50, is refused, and nothing changes. **Result: 30 available.** |
+
+The rest of this article shows how to get the right-hand column, and what to do when the wait ends in an error.
+
 A **row lock** says "I am changing this record, wait for me". Salesforce takes row locks for you in several cases, and you can request one yourself.
 
 - **Automatic locks.** When a DML statement updates a record, that record is locked until the transaction ends. The data model guide adds that when child records in a master-detail relationship are updated, the system locks the parent and the child records to prevent inconsistencies. Locks are held very briefly in a normal transaction, so most users never notice them.
@@ -52,6 +81,8 @@ A **row lock** says "I am changing this record, wait for me". Salesforce takes r
 Locking is a trade: every lock makes other work wait. Lock only the rows you are about to change, and keep the transaction short. Do not make a callout between the lock and the commit: the Apex guide notes that locks taken with `FOR UPDATE` are released automatically when a callout happens, so a callout also removes the protection you wanted.
 
 ## Basic example
+
+> **Label: conceptual model (Node).** This code models locks, ordering and deadlock detection so you can see the ideas. It does not reproduce Salesforce internals and it is not a concurrency test of your org.
 
 Start with the thinking tool: a model of locks, ordering and deadlock detection. It runs in Node in milliseconds, so you can see why opposite lock order freezes two transactions and why sorting fixes it. It models the idea, not Salesforce internals.
 
@@ -232,6 +263,8 @@ test('an oversized parent group gets its own chunk', () => {
 Run `node --test tools/lockKit.test.mjs`. Expected: 9 tests pass. Read the test "opposite lock order deadlocks": transaction one wants A then B, transaction two wants B then A, each gets its first lock, and each waits forever for the other. The test "the same order never deadlocks" sorts the same rows first, so one transaction finishes and releases its locks before the other starts. On the platform the 10-second wait ends in an error instead of waiting forever, but the lesson is the same.
 
 ## Advanced end-to-end example
+
+> **Label: Apex code (steps 1 to 4 and 6).** These classes are syntax-checked but not compiled in an org here. Deploy them to a sandbox and run the tests before you rely on them. Step 5 is a design rule, not code.
 
 ### 1. Reserve money without lost updates
 
@@ -434,6 +467,14 @@ private class CreditLineServiceTest {
 
 This Apex is syntax-checked but not compiled here. Tests cannot create real concurrency, so they check the logic (balances, the retry rule); the locking itself is the platform's job. To see a real lock timeout, run the manual check in the next section.
 
+**What these tests prove, and what they do not.**
+
+| They prove | They do not prove |
+|---|---|
+| A reservation subtracts the amount, and a request larger than the balance is refused with the balance unchanged. | That two real users are serialized by the platform. A test runs in one transaction, so it cannot create real contention. |
+| A transfer moves money in both directions. | That `transfer` really takes its locks in sorted Id order. Only the Node model checks that ordering idea. |
+| Only lock errors are retried, and only up to the attempt limit. | How long a lock wait lasts in production, or that no other trigger or flow on these objects can deadlock with yours. Use the manual two-session check for that. |
+
 ## What happens behind the scenes
 
 1. `CreditLineService.reserve` runs the query with `FOR UPDATE`. The platform finds the row and locks it for your transaction. If another transaction already holds the lock, yours waits.
@@ -446,6 +487,16 @@ This Apex is syntax-checked but not compiled here. Tests cannot create real conc
 ## When to lock, and when not to
 
 Use `FOR UPDATE` when you read a value, decide, and then write it back, and a stale read would cause a wrong result (balances, counters, inventory, "next number" fields). Do not use it for plain reads, reports or screens that only display data. Do not lock a large number of rows "to be safe": every locked row can make another user's save wait. If many records can be changed independently, prefer a design where each record owns its own data, so there is nothing to fight over.
+
+## Production checklist
+
+- Lock only the rows you are about to change, and read, decide and write in one short transaction.
+- Take several locks in one query, or always in the same (Id) order. Parents come before children.
+- Make no callout between the lock and the commit. A callout releases `FOR UPDATE` locks.
+- Do not use `ORDER BY` in a locking query. Sort the list in Apex instead.
+- Catch lock failures separately from other errors. Retry only lock failures (`UNABLE_TO_LOCK_ROW`), with a small attempt limit.
+- Sort and group bulk loads by parent, and lower parallelism if collisions continue.
+- Log every lock failure with the record Id, so repeat offenders show up.
 
 ## Test it and verify
 

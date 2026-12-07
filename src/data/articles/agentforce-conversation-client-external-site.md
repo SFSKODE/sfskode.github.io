@@ -6,6 +6,20 @@ tags: [Agentforce, Conversation Client, React, Integration, Intermediate]
 publishedAt: 2026-11-11
 updatedAt: 2026-11-16
 cover: /images/covers/agentforce-conversation-client-external-site.jpg
+contentType: tutorial
+outcome: "a React chat panel with consent, limits and error handling in front of a backend proxy"
+objectives:
+  - "Choose between the Conversation Client Web SDK, messaging for web and the Agent API"
+  - "Build a custom React panel behind a backend proxy that keeps secrets out of the browser"
+  - "Add consent, rate limits, error states and a human escape hatch"
+prerequisites:
+  - text: "Agent API"
+    slug: agent-api-custom-client
+  - text: "React from zero"
+    slug: react-fundamentals-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Agentforce Conversation Client (Developer docs)"
     url: "https://developer.salesforce.com/docs/platform/accsdk/guide/"

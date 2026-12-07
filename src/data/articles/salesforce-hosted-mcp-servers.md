@@ -6,6 +6,20 @@ tags: [MCP, Agentforce, Integration, Security, Advanced]
 publishedAt: 2026-11-11
 updatedAt: 2026-11-26
 cover: /images/covers/salesforce-hosted-mcp-servers.jpg
+contentType: security
+outcome: "a safe design for letting AI clients call tools in your org through a hosted MCP server"
+objectives:
+  - "Explain the MCP roles and how hosted servers sit inside Salesforce’s security perimeter"
+  - "Authenticate per user with OAuth and PKCE, so the assistant is limited by that user’s permissions"
+  - "Start with small read-only tools, treat tool output as untrusted and audit tool calls"
+prerequisites:
+  - text: "OAuth flows and External Client Apps"
+    slug: oauth-flows-and-external-client-apps
+  - text: "Making Agentforce agents safe"
+    slug: agentforce-guardrails-and-testing
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Hosted MCP Servers (Developer docs)"
     url: "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide"

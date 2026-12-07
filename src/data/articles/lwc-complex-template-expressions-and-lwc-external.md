@@ -1,11 +1,24 @@
 ---
 title: "LWC Complex Template Expressions and lwc:external Web Components"
 description: "Write JavaScript expressions directly in LWC templates and embed third-party web components with lwc:external, with a template linter, Jest tests and pitfalls."
-category: react-and-salesforce
+category: salesforce-development
 tags: [LWC, Templates, Web Components, Lightning Web Security, Frontend]
 publishedAt: 2026-11-26
 updatedAt: 2026-11-26
 cover: /images/covers/lwc-complex-template-expressions-and-lwc-external.jpg
+contentType: reference
+outcome: "templates that use complex expressions, and an external web component loaded with lwc:external"
+objectives:
+  - "Write short JavaScript expressions in templates and know which constructs are rejected"
+  - "Set the component meta file to API 66.0 or higher"
+  - "Load an IIFE or UMD bundle with loadScript for lwc:external, under Lightning Web Security"
+prerequisites:
+  - text: "LWC lifecycle and the wire service"
+    slug: lwc-lifecycle-and-wire
+release: "API 66.0 or higher (Winter ’27 is API 68.0)"
+reviewLevel: verified
+reviewedOn: 2026-11-27
+codeChecks: [syntax, lwc-compiler, node-tests]
 sources:
   - title: "Lightning Web Components Guide: Template Expressions"
     url: "https://developer.salesforce.com/docs/platform/lwc/guide/create-components-html-expressions.html"

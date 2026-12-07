@@ -6,6 +6,18 @@ tags: [React, Hooks, REST APIs, JavaScript]
 publishedAt: 2026-11-02
 updatedAt: 2026-11-16
 cover: /images/covers/react-useeffect-data-fetching.jpg
+contentType: troubleshooting
+outcome: "a data-fetching effect without race conditions, leaks or missing error states"
+objectives:
+  - "Track status, data and error explicitly"
+  - "Check response.ok, retry only transient failures and abort in the cleanup"
+  - "Keep Salesforce credentials on a server, and test the retry, error and recovery paths"
+prerequisites:
+  - text: "React Hooks in depth"
+    slug: react-hooks-in-depth
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "React docs: useEffect"
     url: "https://react.dev/reference/react/useEffect"

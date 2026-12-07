@@ -5,6 +5,18 @@ category: salesforce-development
 tags: [SOQL, Apex, Data Model, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
+contentType: tutorial
+outcome: "queries that walk parents and children, filter with semi-joins and aggregate in the database"
+objectives:
+  - "Use dots for child-to-parent and plural-name subqueries for parent-to-child"
+  - "Write semi-joins and anti-joins to filter parents by their children"
+  - "Aggregate with GROUP BY, alias and cast the results, and assert query counts in tests"
+prerequisites:
+  - text: "Salesforce data model"
+    slug: salesforce-data-model-and-relationships
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "SOQL and SOSL Reference"
     url: "https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/"

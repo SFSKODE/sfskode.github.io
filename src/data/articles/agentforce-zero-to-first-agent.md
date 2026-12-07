@@ -4,9 +4,21 @@ description: "Build your first Agentforce service agent: setup, agent user, suba
 category: agentforce
 tags: [Agentforce, Beginner, Agent Builder, Apex]
 publishedAt: 2026-11-10
-updatedAt: 2026-11-13
+updatedAt: 2026-12-02
 cover: /images/covers/agentforce-zero-to-first-agent.jpg
 featured: true
+contentType: course
+outcome: "a first service agent with an agent user, subagents, Apex actions and tests, plus a list of what must change before production"
+objectives:
+  - "Name the parts of an agent: reasoning engine, subagents, instructions and actions"
+  - "Build an order-status and returns agent that runs as a narrowly permissioned agent user"
+  - "Describe what must change before a demo agent can face customers"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
+changelog:
+  - date: 2026-12-02
+    note: "Added a production boundary, a demo-only warning about the sharing model, and a new section on identity and least privilege."
 sources:
   - title: "Legacy Guide: Agentforce Reasoning, Subagents, Instructions, and Actions"
     url: "https://www.salesforce.com/agentforce/legacy-guide/"
@@ -46,6 +58,8 @@ Harbor & Pine Outfitters (a fictional outdoor-gear retailer) sells online and sh
 2. **Start a return.** For an order that was delivered inside the return window (30 days by default), the agent creates a **Case** for the support team. It must not create a second open return for the same order, and it must not create one for an order that is not delivered or is too old.
 
 Everything else (refunds, damaged goods, angry customers) is outside the agent's scope and goes to a person. The agent must never reveal whether an order number exists unless the email matches.
+
+> **Production boundary.** This is a teaching build for a sandbox. Harbor Helper identifies a customer by an order number plus an email address, which is a demo lookup and not authentication: anyone who knows or guesses both strings passes it, and email addresses leak. The sample also uses a wide-open sharing model so the agent user can read every order. Before you adapt any of this for real customers, read [Identity and least privilege](#identity-and-least-privilege).
 
 ## Before you start: setup
 
@@ -125,7 +139,18 @@ The new **Agentforce Builder** lives in Agentforce Studio (App Launcher). It ope
 
 ### Agent types and identity
 
-An **employee agent** inherits the permissions of the logged-in user. A **service agent** runs as the assigned agent user for unauthenticated channels, or as the logged-in Experience Cloud user when Credential-Based User Verification is enabled (Salesforce developer blog on Apex actions). Harbor Helper is a service agent on a public website, so it runs as the agent user and you must assume the agent user can see more than the customer is allowed to see. That is why the action asks for the email and returns almost nothing when it does not match.
+An **employee agent** inherits the permissions of the logged-in user. A **service agent** runs as the assigned agent user for unauthenticated channels, or as the logged-in Experience Cloud user when Credential-Based User Verification is enabled (Salesforce developer blog on Apex actions). Harbor Helper is a service agent on a public website, so it runs as the agent user and you must assume the agent user can see more than the customer is allowed to see. That is why the action asks for the email and returns almost nothing when it does not match. In this tutorial that email check stands in for identity. It is a demo, not a security control you should ship.
+
+### Identity and least privilege
+
+An agent is a new way into your data, so treat it like any other integration user and decide the access boundary before you write the first action.
+
+- **The agent user is the boundary.** A service agent acts as its agent user. Give that user one narrow permission set (like `Harbor_Pine_Agent_Access` below) with only the objects, fields and Apex classes the actions need. No View All, no Modify All, no administrator profile. Assume that anything the agent user can read could end up on a customer's screen.
+- **An email string is not an identity.** The sample check proves only that the caller typed a matching value. In production, establish who the customer is outside the chat (a signed-in Experience Cloud or messaging session, or the customer verification options in your Salesforce release, such as the Credential-Based User Verification mentioned above) and pass that verified context into the action instead of asking the customer to type it. The action then looks up only records that belong to that customer.
+- **Scope the query, not the prompt.** Filter by the verified customer inside the SOQL, return only the fields the answer needs, and return one message for both "not found" and "not yours".
+- **Validate every input.** The model fills action inputs from free text, so treat them as untrusted: check format and length, use bind variables and never build dynamic SOQL from them.
+- **Instructions are not authorization.** A line such as "never show another customer's order" guides the model. It does not stop a crafted message or a model mistake. Permissions, sharing, the action code and filters enforce access. [Agentforce guardrails and testing](/articles/agentforce-guardrails-and-testing/) covers this in detail.
+- **Test as the agent user.** Run the action tests with `System.runAs` as that user and add negative tests: another customer's order, a missing permission set and hostile input.
 
 ### Prompt template versus agent
 
@@ -212,7 +237,7 @@ The advanced build adds the identity check, the return policy, duplicate protect
 </CustomObject>
 ```
 
-The sharing model is `ReadWrite` on purpose: the agent user has to read any customer's order. The protection is the email check inside the action, not record sharing.
+> **Demo only.** The sharing model is `ReadWrite` (Public Read/Write) so that, in a sandbox, the agent user can read any order without a sharing setup. Do not copy this to production. It lets every internal user, not only the agent, read and edit every order, and it makes the email check the only protection. In production, use a restrictive organization-wide default (Private), then give the agent user exactly the records it needs through a narrow route, such as a sharing rule or a small helper that returns only the rows and fields the action may expose, and bind the lookup to a verified customer. See [Identity and least privilege](#identity-and-least-privilege).
 
 **`force-app/main/default/objects/Store_Order__c/fields/Order_Number__c.field-meta.xml`**
 
@@ -1085,6 +1110,7 @@ SOQL_EXECUTE_END|[18]|Rows:1
 - **Symptom: the agent never picks your action.** Cause: vague or missing `label` and `description` on the method or variables, or the action is not attached to the active subagent. Fix: write descriptions that say what the action does, when to use it and what each input means. The agent chooses by names, descriptions, inputs, instructions and context.
 - **Symptom: the action runs but returns nothing, or a field-level security error appears.** Cause: the agent user lacks the permission set, class access or field access, and the Apex runs in user mode. Fix: check Permission Set Assignments on the agent user and the permission set's class and field access.
 - **Symptom: the agent skips the email check or reveals which orders exist.** Cause: security written only in instructions, or different messages for "no order" and "wrong email". Fix: keep the check in Apex and return one message for both cases, as `OrderSelector.emailMatches` and `NO_MATCH` do.
+- **Symptom: the demo works, but you are about to point it at real customers.** Cause: the sample uses an email string as identity and `ReadWrite` sharing for convenience. Fix: follow [Identity and least privilege](#identity-and-least-privilege) first.
 - **Symptom: a duplicate return case is created.** Cause: the guard query ran in user mode, and the agent user cannot see Cases created by people. Fix: use a narrow `without sharing` helper that returns only Ids, as `ReturnCaseGuard` does, and explain why in a comment.
 - **Symptom: the agent gives a refund promise that is not in policy.** Cause: policy text in instructions that the LLM paraphrases. Fix: put the rule in code or custom metadata, return the sentence from the action, and keep refunds out of scope.
 - **Symptom: instructions that worked in testing break after an edit.** Cause: instructions are interpreted by an LLM and change behavior when reworded; absolutes such as "never" are taken very literally. Fix: keep a written test set (the table above) and re-run it after every change.
@@ -1095,6 +1121,7 @@ SOQL_EXECUTE_END|[18]|Rows:1
 
 - An agent is subagents, instructions and actions on top of a reasoning engine. Instructions guide, filters and code decide.
 - A service agent runs as its agent user. Give that user a narrow permission set and design every action as if the caller were anonymous.
+- The email check and `ReadWrite` sharing in this tutorial are demo shortcuts. For real customers, use verified identity, restrictive sharing and scoped queries.
 - Put business rules (identity, return window, duplicates) in Apex or custom metadata, and return clear outcome codes.
 - Write `label` and `description` on every invocable method and variable. They are the agent's only view of your code.
 - Test twice: Apex tests for the actions, and a written conversation test set for the agent.

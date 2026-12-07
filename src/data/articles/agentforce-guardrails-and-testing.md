@@ -4,8 +4,25 @@ description: "Scope, constrain and test an AI agent before it meets customers: c
 category: agentforce
 tags: [Agentforce, Testing, Security]
 publishedAt: 2026-11-01
-updatedAt: 2026-11-26
+updatedAt: 2026-12-02
 cover: /images/covers/agentforce-guardrails-and-testing.jpg
+contentType: security
+outcome: "code-level guardrails, identity checks and a red-team test set that gates each release"
+objectives:
+  - "Put hard limits in code and metadata instead of relying on instructions"
+  - "Explain why instructions are not authorization and enforce who can see what"
+  - "Build a red-team test set, gate releases on it and keep an audit trail"
+prerequisites:
+  - text: "Agentforce basics"
+    slug: agentforce-agent-actions-basics
+  - text: "Writing instructions for agents"
+    slug: writing-agent-instructions
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
+changelog:
+  - date: 2026-12-02
+    note: "Added a section explaining that instructions are not access control, with the controls and negative tests that are."
 sources:
   - title: "Agentforce (Salesforce Developers)"
     url: "https://developer.salesforce.com/docs/einstein/genai/overview"
@@ -50,6 +67,20 @@ Think in eight layers:
 8. **Keep humans accountable.** Name an owner, monitor, and keep an audit trail.
 
 Layers 2, 4 and 5 are where code helps most, and layer 6 is where a script helps most.
+
+### Instructions are not access control
+
+An instruction such as "never show another customer's account" is a request to the model. A crafted message, a long conversation or a plain model mistake can still get around it. The thing that actually stops a leak is a control the model cannot talk its way past:
+
+| Question | Prompt text can say | What actually enforces it |
+|---|---|---|
+| Who is the caller? | "Only help verified customers." | A verified identity from the channel, passed into the action as context. An email typed into the chat is not verification. |
+| What can the agent read or change? | "Only look at the customer's own data." | The agent user's permission set, field-level security and sharing, which should be the smallest that works. |
+| Which records come back? | "Do not reveal other accounts." | A query scoped to the verified customer inside the action, returning only the fields the answer needs. |
+| What may it do? | "Never issue large credits." | Limits in code and metadata, plus filters that remove an action before the model sees it. |
+| What is accepted as input? | "Ask for a valid amount." | Validation in the action: type, range and length, bind variables, no dynamic SOQL built from model output. |
+
+Write negative tests for each row and run them as the agent user: another customer's record, a missing permission, an over-limit amount, a hostile string. If the only thing standing between a test and a leak is wording in the instructions, treat that as a failed test.
 
 ## Basic example
 
@@ -412,6 +443,7 @@ The redactor runs before text is stored. It cannot catch everything, so it is a 
 ## Common mistakes and fixes
 
 - **Enforcing limits in the instructions only.** Models can be persuaded. Enforce in code.
+- **Treating a typed email, order number or "I am the account holder" as identity.** Pass a verified identity into the action and scope the query to it. See [Identity and least privilege](/articles/agentforce-zero-to-first-agent/#identity-and-least-privilege).
 - **Broad permissions for the agent user.** Give the smallest permission set that works.
 - **No test set, or only friendly tests.** Include injection, out-of-scope and escalation cases.
 - **Testing once.** Re-run after every instruction or action change, and several times for variability.
@@ -421,6 +453,7 @@ The redactor runs before text is stored. It cannot catch everything, so it is a 
 ## Key takeaways
 
 - Instructions request behaviour; code guarantees it. Put hard limits in code and metadata.
+- Instructions are not authorization. Identity, permissions, sharing, scoped queries and input validation enforce access, and negative tests prove it.
 - Least privilege, read-only first, and escalate on anything above a threshold.
 - Build a red-team test set and gate releases on it, with perfect-required categories.
 - Redact sensitive data before logging, and keep an audit trail.

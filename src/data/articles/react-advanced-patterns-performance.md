@@ -6,6 +6,18 @@ tags: [React, Performance, Advanced, Architecture]
 publishedAt: 2026-11-11
 updatedAt: 2026-11-16
 cover: /images/covers/react-advanced-patterns-performance.jpg
+contentType: course
+outcome: "a React app tuned with evidence from the Profiler instead of guesses"
+objectives:
+  - "Move state down and lift content up before reaching for memo"
+  - "Keep typing responsive with transitions and deferred values"
+  - "Add lazy loading and error boundaries, and prove each change with the Profiler"
+prerequisites:
+  - text: "React Hooks in depth"
+    slug: react-hooks-in-depth
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "React Documentation"
     url: "https://react.dev/"

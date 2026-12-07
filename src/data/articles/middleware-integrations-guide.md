@@ -1,11 +1,23 @@
 ---
 title: "Middleware Integrations for Salesforce: MuleSoft, iPaaS and API-Led Design"
 description: "When middleware pays off and what it does for Salesforce: a working Node example of transform, retry, dead-letter and write-back, plus API-led layers."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Integration, MuleSoft, Middleware, Architecture, Advanced]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-26
 cover: /images/covers/middleware-integrations-guide.jpg
+contentType: decision
+outcome: "a decision between direct integration and middleware, with a layered API design"
+objectives:
+  - "Recognise when three or more systems, format differences or central monitoring justify middleware"
+  - "Layer system, process and experience APIs"
+  - "Separate transient from permanent failures, and carry a correlation id end to end"
+prerequisites:
+  - text: "Cross-system integration patterns"
+    slug: cross-system-integration-patterns
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "MuleSoft documentation"
     url: "https://docs.mulesoft.com/"

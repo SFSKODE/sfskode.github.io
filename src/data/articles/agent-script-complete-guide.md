@@ -6,6 +6,18 @@ tags: [Agentforce, Agent Script, Hybrid Reasoning, Advanced]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/agent-script-complete-guide.jpg
+contentType: concept
+outcome: "a working model of how Agent Script mixes model reasoning with rules that always run"
+objectives:
+  - "Explain how Agent Script builds a prompt from actions, conditions and transitions"
+  - "Use after_reasoning and transitions for rules the model cannot skip"
+  - "Decide when natural-language subagents are enough and where script is worth adding"
+prerequisites:
+  - text: "Agentforce basics"
+    slug: agentforce-agent-actions-basics
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Introducing Hybrid Reasoning with Agent Script"
     url: "https://developer.salesforce.com/blogs/2025/10/introducing-hybrid-reasoning-with-agent-script"

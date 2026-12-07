@@ -6,6 +6,15 @@ tags: [Data Model, Objects, Relationships, Beginner, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
 cover: /images/covers/salesforce-data-model-and-relationships.jpg
+contentType: concept
+outcome: "a data model built from objects, fields and relationships and proved with tests"
+objectives:
+  - "Choose between a lookup and a master-detail relationship"
+  - "Model many-to-many with a junction object that has two master-detail fields"
+  - "Use External IDs for integrations, and prove the model with tests"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Object Reference for Salesforce"
     url: "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/"

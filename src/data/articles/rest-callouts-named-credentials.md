@@ -1,11 +1,25 @@
 ---
 title: "Calling External APIs from Apex with Named Credentials"
 description: "Make REST callouts from Apex without hard-coded secrets: Named Credentials, a typed client, error mapping, delayed retries and mock-based tests."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Integration, Apex, REST, Named Credentials]
 publishedAt: 2026-10-24
 updatedAt: 2026-11-14
 cover: /images/covers/rest-callouts-named-credentials.jpg
+contentType: tutorial
+outcome: "an Apex callout that uses Named and External Credentials, handles failures and is fully mocked in tests"
+objectives:
+  - "Use a Named Credential and an External Credential, and grant access through permission sets"
+  - "Make callouts in async Apex, and never after uncommitted DML"
+  - "Separate retryable from permanent errors, and test every branch with mocks"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+  - text: "REST API from zero"
+    slug: rest-api-first-calls
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Named Credentials (Salesforce Help)"
     url: "https://help.salesforce.com/s/products/platform"

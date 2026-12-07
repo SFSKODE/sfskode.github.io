@@ -6,6 +6,18 @@ tags: [Multi-Framework, React, Data SDK, GraphQL, Advanced]
 publishedAt: 2026-11-12
 updatedAt: 2026-11-26
 cover: /images/covers/multi-framework-data-sdk-and-deployment.jpg
+contentType: concept
+outcome: "a picture of how the platform SDK, the metadata and the deployment fit together in a Multi-Framework app"
+objectives:
+  - "Use @salesforce/platform-sdk: queries read and mutations write"
+  - "Isolate the SDK in one file and show clear errors when the platform says no"
+  - "Deploy a UIBundle, a Custom Application and a Permission Set"
+prerequisites:
+  - text: "Multi-Framework getting started"
+    slug: salesforce-multi-framework-getting-started
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Build with React on Salesforce: Multi-Framework Is Now GA"
     url: "https://developer.salesforce.com/blogs/2026/07/build-with-react-on-salesforce-multi-framework-is-now-ga"

@@ -1,11 +1,20 @@
 ---
 title: "Salesforce APIs Map: REST, SOAP, GraphQL, Tooling, Metadata, Pub/Sub and More"
 description: "A practical tour of Salesforce's APIs with runnable REST, GraphQL, Composite and Bulk examples and a decision guide for picking the right one."
-category: salesforce-development
+category: integrations-and-devops
 tags: [REST API, SOAP API, GraphQL, Integration, Intermediate]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/salesforce-apis-map.jpg
+contentType: reference
+outcome: "a way to pick the right Salesforce API for a job"
+objectives:
+  - "Choose among REST, GraphQL, Composite, Bulk and the streaming APIs"
+  - "Recognise that the Tooling and Metadata APIs are for developer tooling, not business data"
+  - "Paginate, check every result and watch your API usage"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Platform APIs (Developer docs)"
     url: "https://developer.salesforce.com/docs/apis"

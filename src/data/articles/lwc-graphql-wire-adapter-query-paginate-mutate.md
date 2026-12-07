@@ -1,11 +1,23 @@
 ---
 title: "LWC GraphQL Wire Adapter: Query, Paginate and Update Records Without Apex"
 description: "Use lightning/graphql to read filtered, sorted, paginated records and update them with executeMutation, with tested helpers, error handling and cache pitfalls."
-category: react-and-salesforce
+category: salesforce-development
 tags: [LWC, GraphQL, Pagination, Mutations, Frontend]
 publishedAt: 2026-11-27
 updatedAt: 2026-11-27
 cover: /images/covers/lwc-graphql-wire-adapter-query-paginate-mutate.jpg
+contentType: tutorial
+outcome: "a component that queries, pages through and updates records with the GraphQL wire adapter, without Apex"
+objectives:
+  - "Query exactly the records and fields you need, with filters, sorting and cursor pagination"
+  - "Read field values as objects with value, and handle both data and errors"
+  - "Update with executeMutation, patch the local row and reset the cursor when filters change"
+prerequisites:
+  - text: "LWC lifecycle and the wire service"
+    slug: lwc-lifecycle-and-wire
+reviewLevel: verified
+reviewedOn: 2026-11-27
+codeChecks: [syntax, lwc-compiler, node-tests]
 sources:
   - title: "Lightning Web Components Guide: GraphQL Wire Adapter"
     url: "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql-wire.html"

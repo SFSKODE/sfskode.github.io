@@ -6,6 +6,18 @@ tags: [SOQL, Apex, Performance]
 publishedAt: 2026-10-21
 updatedAt: 2026-11-14
 cover: /images/covers/soql-best-practices.jpg
+contentType: reference
+outcome: "faster, more selective and safer SOQL queries"
+objectives:
+  - "Select only the fields you need and filter on indexed, selective fields"
+  - "Always use bind variables, with Database.queryWithBinds for dynamic queries"
+  - "Use relationship queries, keyset paging and SOQL for-loops, and choose user mode on purpose"
+prerequisites:
+  - text: "SOQL relationships and aggregates"
+    slug: soql-relationships-and-aggregate-queries
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "SOQL and SOSL Reference"
     url: "https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/"

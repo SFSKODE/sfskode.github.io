@@ -1,11 +1,20 @@
 ---
 title: "Salesforce REST API from Zero: Your First Authenticated Calls"
 description: "Learn the Salesforce REST API step by step: URLs, tokens, CRUD, SOQL, upsert and error handling, with curl and a tested Node client."
-category: salesforce-development
+category: integrations-and-devops
 tags: [REST API, Integration, Beginner]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-26
 cover: /images/covers/rest-api-first-calls.jpg
+contentType: tutorial
+outcome: "your first authenticated REST calls: create, read, update, upsert and delete"
+objectives:
+  - "Build a REST URL from domain, version and resource, and send a bearer token"
+  - "Use POST, GET, PATCH and DELETE, and upsert on an External ID"
+  - "Page through query results and read the JSON error array"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "REST API Developer Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/"

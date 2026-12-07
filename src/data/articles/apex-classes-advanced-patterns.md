@@ -6,6 +6,18 @@ tags: [Apex, Classes, Architecture, Advanced]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-14
 cover: /images/covers/apex-classes-advanced-patterns.jpg
+contentType: tutorial
+outcome: "a metadata-driven, interface-based design with service and selector layers"
+objectives:
+  - "Depend on interfaces, and use an abstract class when many classes share one workflow"
+  - "Drive variants from Custom Metadata and guard Type.forName with an instanceof check"
+  - "Keep SOQL in selectors and rules in services so the core logic is easy to test"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Apex Developer Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/"

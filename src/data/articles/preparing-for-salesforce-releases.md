@@ -1,11 +1,20 @@
 ---
 title: "How to Prepare for Each Salesforce Release (Winter, Spring, Summer)"
 description: "A repeatable release routine with scripts: find stale API versions, run tests on a preview sandbox, health-check jobs and smoke test after go-live."
-category: salesforce-administration
+category: integrations-and-devops
 tags: [Releases, Sandbox, Admin]
 publishedAt: 2026-11-07
 updatedAt: 2026-11-26
 cover: /images/covers/preparing-for-salesforce-releases.jpg
+contentType: release
+outcome: "a repeatable checklist for each of the three yearly Salesforce releases"
+objectives:
+  - "Plan around your instance’s dates on Trust"
+  - "Test Flows, Apex, integrations and portals in a preview sandbox"
+  - "Scan for stale API versions, run all tests, and smoke test after go-live"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Trust (maintenance schedule)"
     url: "https://trust.salesforce.com/"

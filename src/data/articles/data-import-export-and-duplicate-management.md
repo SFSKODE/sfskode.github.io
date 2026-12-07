@@ -5,6 +5,18 @@ category: salesforce-administration
 tags: [Data Loading, Duplicate Management, Bulk API, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-26
+contentType: tutorial
+outcome: "a repeatable load that cleans data first, upserts on external ids and prevents duplicates"
+objectives:
+  - "Choose the Wizard, Data Loader, CLI or Bulk API by size and repeatability"
+  - "Upsert with external ids and keep rejected rows with their reasons"
+  - "Use duplicate rules, clean in-file duplicates yourself and rehearse before the real load"
+prerequisites:
+  - text: "Salesforce data model"
+    slug: salesforce-data-model-and-relationships
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Help: Import and Export Data"
     url: "https://help.salesforce.com/s/articleView?id=sf.importing.htm"

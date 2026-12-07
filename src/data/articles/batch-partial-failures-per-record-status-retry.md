@@ -6,6 +6,20 @@ tags: [Integration, Batch, Retries, External ID, Apex]
 publishedAt: 2026-11-18
 updatedAt: 2026-11-18
 cover: /images/covers/batch-partial-failures-per-record-status-retry.jpg
+contentType: tutorial
+outcome: "a sync that tracks each record and retries only the ones that failed"
+objectives:
+  - "Track status per record and match results by external id"
+  - "Classify failures as temporary (retry with backoff) or permanent (dead)"
+  - "Select only Pending and due Failed rows, so a retry touches only the failures"
+prerequisites:
+  - text: "Safe retries in integrations"
+    slug: idempotent-retries-timeouts-and-external-ids
+  - text: "Batch Apex"
+    slug: batch-apex-complete-guide
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Apex Developer Guide: Database class and DML options"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/"

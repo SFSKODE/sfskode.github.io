@@ -6,6 +6,18 @@ tags: [Flow, Automation, Apex, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
 cover: /images/covers/flow-types-screen-scheduled-autolaunched.jpg
+contentType: decision
+outcome: "the right flow type for each automation, checked by a flow linter"
+objectives:
+  - "Match screen, scheduled and autolaunched flows to how they start and who runs them"
+  - "Keep data operations out of loops and add fault paths"
+  - "Automate review with a linter and Apex tests"
+prerequisites:
+  - text: "Flow vs Apex"
+    slug: flow-vs-apex
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Help: Flow Builder"
     url: "https://help.salesforce.com/s/articleView?id=sf.flow.htm"

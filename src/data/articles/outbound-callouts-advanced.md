@@ -1,11 +1,23 @@
 ---
 title: "Outbound Callouts: Named and External Credentials, Retries and Testing"
 description: "Call external APIs from Apex safely: credentials model, a reusable client, a tested retry policy, Queueable finalizers and dead-letter records."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Integration, Apex, REST, Named Credentials, Advanced]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-14
 cover: /images/covers/outbound-callouts-advanced.jpg
+contentType: tutorial
+outcome: "an outbound callout client with Named and External Credentials, retries and tests"
+objectives:
+  - "Split how to authenticate (External Credential), where to call (Named Credential) and who may (permission set)"
+  - "Classify responses as retryable or permanent in one client"
+  - "Retry with a delay, a cap and jitter, and keep a dead-letter record"
+prerequisites:
+  - text: "Calling external APIs with Named Credentials"
+    slug: rest-callouts-named-credentials
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Apex Developer Guide: Callouts"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts.htm"

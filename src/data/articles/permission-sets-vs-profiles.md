@@ -4,8 +4,23 @@ description: "Compare profiles and permission sets with a regulated onboarding o
 category: salesforce-administration
 tags: [Permission Sets, Security, Custom Permissions, Apex]
 publishedAt: 2026-11-01
-updatedAt: 2026-11-13
+updatedAt: 2026-12-02
 cover: /images/covers/permission-sets-vs-profiles.jpg
+contentType: security
+outcome: "an access model in which a baseline profile is extended by permission sets and permission set groups"
+objectives:
+  - "Explain that a user has one profile at a time and that permission sets add access"
+  - "Name sets by job function, group them, and use muting sets for exceptions"
+  - "Express capabilities as custom permissions and test them with System.runAs"
+prerequisites:
+  - text: "The sharing model"
+    slug: sharing-model-explained
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler]
+changelog:
+  - date: 2026-12-02
+    note: "Corrected the profile statement (a user has one profile at a time, which an administrator can change) and the note on the profile-retirement plan, which Salesforce has cancelled."
 sources:
   - title: "Salesforce Security Guide"
     url: "https://developer.salesforce.com/docs/atlas.en-us.securityImplGuide.meta/securityImplGuide/"
@@ -17,15 +32,17 @@ sources:
     url: "https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_assign_permset.htm"
   - title: "Triggers and Order of Execution (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm"
+  - title: "Salesforce Help: Permissions in Profiles Retirement Cancelled (6 June 2026)"
+    url: "https://help.salesforce.com/s/articleView?id=003834041&language=en_US&type=1"
   - title: "Salesforce Ben: Salesforce backtracks on permission retirement in profiles (third-party report)"
     url: "https://www.salesforceben.com/salesforce-backtracks-on-permission-retirement-in-profiles/"
 ---
 
-Every Salesforce user has exactly one **profile** and any number of **permission sets**. A profile is the baseline: it is assigned to a user for life, and it carries settings such as login hours and IP ranges. A permission set is an add-on bundle of access. Permission sets only add access; they never take it away. Because they are additive, small and named, they are the unit you can review, test and deploy.
+Every Salesforce user has exactly one **profile** at a time and any number of **permission sets**. A profile is the baseline (an administrator can reassign it later), and it carries settings such as login hours and IP ranges. A permission set is an add-on bundle of access. Permission sets only add access; they never take it away. Because they are additive, small and named, they are the unit you can review, test and deploy.
 
 This article compares the two with one scenario, then builds the permission-set side in full: object and field metadata, permission sets, a permission set group with a muting set, a custom permission that Apex and a validation rule both check, tests with `System.runAs`, and the CLI to deploy and assign it.
 
-A note on direction. Salesforce had announced that permissions on profiles would be retired in Spring '26. Third-party reporting (linked in the sources) says that enforcement date was dropped and no new date was set, and that Salesforce still recommends a permission-set-led model. Check the current Salesforce Help and release notes for your org. The design in this article works either way: a lean profile for the baseline, permission sets for everything else.
+A note on direction. Salesforce had announced that permissions on profiles would be retired. Salesforce has since cancelled that retirement: profiles remain supported, and the linked Salesforce Help notice (dated 6 June 2026) and independent reporting both say so. Salesforce still recommends managing access mainly with permission sets and permission set groups. Salesforce Help and the release notes are the source of truth for your org, so check them before you plan a migration. The design in this article works either way: a lean profile for the baseline, permission sets for everything else.
 
 ## The business scenario
 

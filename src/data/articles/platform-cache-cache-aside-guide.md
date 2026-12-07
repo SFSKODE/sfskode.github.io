@@ -6,6 +6,20 @@ tags: [Apex, Platform Cache, Performance, CacheBuilder, Architecture]
 publishedAt: 2026-11-26
 updatedAt: 2026-11-26
 cover: /images/covers/platform-cache-cache-aside-guide.jpg
+contentType: pattern
+outcome: "a cache-aside wrapper for Platform Cache that falls back safely when a partition is missing"
+objectives:
+  - "Choose org or session cache, then read, load on a miss, store and return"
+  - "Pick a TTL from the business tolerance for stale data, and invalidate explicitly when you can"
+  - "Wrap cache calls so a missing partition costs speed and not correctness"
+prerequisites:
+  - text: "Apex governor limits"
+    slug: apex-governor-limits-cheat-sheet
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: verified
+reviewedOn: 2026-11-27
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Apex Developer Guide: Platform Cache"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/pages/apex_cache_namespace_overview.htm"

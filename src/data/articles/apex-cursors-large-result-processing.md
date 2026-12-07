@@ -6,6 +6,22 @@ tags: [Apex, Cursors, SOQL, Queueable, Large Data]
 publishedAt: 2026-11-26
 updatedAt: 2026-11-26
 cover: /images/covers/apex-cursors-large-result-processing.jpg
+contentType: pattern
+outcome: "a Queueable job and an LWC page that read a very large SOQL result through a cursor"
+objectives:
+  - "Explain how a cursor holds a server-side query result that you read by position"
+  - "Choose between Database.Cursor and Database.PaginationCursor"
+  - "Stay inside the fetch, row and 48-hour limits and make updates idempotent"
+prerequisites:
+  - text: "Batch Apex"
+    slug: batch-apex-complete-guide
+  - text: "Queueable Apex"
+    slug: queueable-apex-complete-guide
+  - text: "SOQL best practices"
+    slug: soql-best-practices
+reviewLevel: verified
+reviewedOn: 2026-11-27
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Apex Developer Guide: Apex Cursors"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_cursors.htm"

@@ -6,6 +6,20 @@ tags: [Agentforce, Slack, Apex, Named Credentials, Advanced]
 publishedAt: 2026-11-11
 updatedAt: 2026-11-15
 cover: /images/covers/agentforce-slack-custom-actions.jpg
+contentType: tutorial
+outcome: "Apex actions that look up Slack channels and post messages, called by an agent in Slack"
+objectives:
+  - "Connect Slack to Salesforce with an auth provider and a Named Credential"
+  - "Write invocable Apex that reads the ok and error fields Slack returns inside HTTP 200 bodies"
+  - "Limit scopes, restrict channels and confirm before posting"
+prerequisites:
+  - text: "Calling external APIs with Named Credentials"
+    slug: rest-callouts-named-credentials
+  - text: "Agentforce actions with Apex and Flow"
+    slug: agentforce-actions-apex-flow
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Customizing Agentforce agents with custom Slack actions (Slack developer docs)"
     url: "https://docs.slack.dev/ai/customizing-agentforce-agents-with-custom-slack-actions"

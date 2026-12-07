@@ -5,6 +5,18 @@ category: agentforce
 tags: [Prompt Builder, Agentforce, Generative AI, Apex, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
+contentType: tutorial
+outcome: "a grounded Prompt Builder template with tests and layered defences against prompt injection"
+objectives:
+  - "Combine instructions, merge fields and grounding in one template"
+  - "Treat record text as data and defend against prompt injection in layers"
+  - "Put the service call behind an interface and check answers by rule"
+prerequisites:
+  - text: "Agentforce basics"
+    slug: agentforce-agent-actions-basics
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Help: Prompt Builder"
     url: "https://help.salesforce.com/s/articleView?id=sf.prompt_builder.htm"

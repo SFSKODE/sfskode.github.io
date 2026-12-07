@@ -6,6 +6,20 @@ tags: [Agentforce, Actions, Idempotency, Apex, Retries]
 publishedAt: 2026-11-18
 updatedAt: 2026-11-18
 cover: /images/covers/agentforce-actions-safe-retries-idempotency.jpg
+contentType: security
+outcome: "an idempotent refund action that runs once even when the agent retries or the user repeats themselves"
+objectives:
+  - "Derive a deterministic key from stable business inputs"
+  - "Check a ledger first and return the original result with an AlreadyDone status"
+  - "Treat a timeout as Unknown and tell the agent not to promise or repeat"
+prerequisites:
+  - text: "Agentforce actions with Apex and Flow"
+    slug: agentforce-actions-apex-flow
+  - text: "Safe retries in integrations"
+    slug: idempotent-retries-timeouts-and-external-ids
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Agentforce Developer Guide: Agent Actions"
     url: "https://developer.salesforce.com/docs/einstein/genai/overview"

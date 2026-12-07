@@ -1,11 +1,23 @@
 ---
 title: "Bulk API 2.0 Query Jobs and Advanced Data Loading Practices"
 description: "Export big data sets with Bulk API 2.0 query jobs, page results with locators, run incremental syncs with a high-water mark, and tune loads."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Bulk API, Integration, Data Loading, Advanced]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/bulk-api-2-query-and-advanced.jpg
+contentType: reference
+outcome: "query jobs, locator paging and an incremental sync driven by a high-water mark"
+objectives:
+  - "Run a query job and page its results with locators"
+  - "Use a SystemModstamp high-water mark for incremental sync and queryAll to carry deletes"
+  - "Tune loads: bypass unneeded automation, order by parent and run in quiet hours"
+prerequisites:
+  - text: "Bulk API 2.0 ingest"
+    slug: bulk-api-2-ingest-guide
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Bulk API and Bulk API 2.0 Limits and Allocations"
     url: "https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-bulkapi.html"

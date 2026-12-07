@@ -6,6 +6,18 @@ tags: [LWC, Forms, UI API, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
 cover: /images/covers/lwc-forms-and-ui-api.jpg
+contentType: tutorial
+outcome: "a working record form with client checks, server validation and picklists"
+objectives:
+  - "Start with the highest layer that fits: record form, then edit form, then adapters"
+  - "Use reactive wires with $ and keep validation rules in plain modules"
+  - "Test the invalid, valid and server-error paths"
+prerequisites:
+  - text: "LWC lifecycle and the wire service"
+    slug: lwc-lifecycle-and-wire
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler]
 sources:
   - title: "Lightning Web Components Developer Guide"
     url: "https://developer.salesforce.com/docs/platform/lwc/guide/"

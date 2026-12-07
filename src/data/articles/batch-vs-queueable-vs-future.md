@@ -6,6 +6,18 @@ tags: [Batch Apex, Queueable, Apex, Async]
 publishedAt: 2026-10-22
 updatedAt: 2026-11-26
 cover: /images/covers/batch-vs-queueable-vs-future.jpg
+contentType: decision
+outcome: "a choice between future, Queueable and Batch Apex for one credit-score refresh"
+objectives:
+  - "Choose by record count, the data you must pass and the result you need back"
+  - "Keep logic in a service class with thin async wrappers"
+  - "Order callouts before DML and test each wrapper with a mock, 200 records and a failing service"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Asynchronous Apex (Apex Developer Guide)"
     url: "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_async_overview.htm"

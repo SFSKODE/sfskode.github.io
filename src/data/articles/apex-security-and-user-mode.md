@@ -6,6 +6,21 @@ tags: [Apex, Security, SOQL, Advanced]
 publishedAt: 2026-11-08
 updatedAt: 2026-11-14
 cover: /images/covers/apex-security-and-user-mode.jpg
+contentType: security
+outcome: "Apex that enforces sharing, CRUD and field-level security on purpose, with tests that use real permission sets"
+objectives:
+  - "Tell sharing mode (records) from access mode (objects and fields)"
+  - "Use user mode and stripInaccessible, and keep system mode small and justified"
+  - "Prove security with System.runAs and real permission sets, not admin users"
+prerequisites:
+  - text: "Apex classes from zero"
+    slug: apex-classes-zero-to-hero
+  - text: "Permission sets vs profiles"
+    slug: permission-sets-vs-profiles
+release: "Summer '26 (API 67.0)"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "The Salesforce Developers Guide to the Summer '26 Release"
     url: "https://developer.salesforce.com/blogs/2026/06/the-salesforce-developers-guide-to-the-summer-26-release"

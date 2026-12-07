@@ -6,6 +6,18 @@ tags: [Reports, Dashboards, Analytics, Beginner]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-16
 cover: /images/covers/reports-and-dashboards-guide.jpg
+contentType: tutorial
+outcome: "a report, a dashboard and a Reports API call that share one definition"
+objectives:
+  - "Choose the report type first, then the format, filters and groupings"
+  - "Feed dashboard charts from summary reports, and remember a dashboard runs as its running user"
+  - "Reconcile a report with SOQL and read it through the Reports API"
+prerequisites:
+  - text: "Salesforce data model"
+    slug: salesforce-data-model-and-relationships
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "Salesforce Help: Reports and Dashboards"
     url: "https://help.salesforce.com/s/articleView?id=sf.analytics_overview.htm"

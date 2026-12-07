@@ -7,6 +7,20 @@ publishedAt: 2026-11-12
 updatedAt: 2026-11-26
 cover: /images/covers/salesforce-multi-framework-getting-started.jpg
 featured: true
+contentType: tutorial
+outcome: "a React or Angular app hosted on the platform as a UIBundle, a Custom Application and a Permission Set"
+objectives:
+  - "Explain what Multi-Framework hosts and where each framework stands in its release"
+  - "Assemble the UIBundle, Custom Application and Permission Set"
+  - "Encode your setup checklist as tests so problems fail fast in CI"
+prerequisites:
+  - text: "React from zero"
+    slug: react-fundamentals-zero-to-hero
+  - text: "Choosing between LWC, Multi-Framework and microfrontends"
+    slug: choosing-lwc-multiframework-microfrontends
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Multi-Framework Overview"
     url: "https://developer.salesforce.com/docs/platform/multiframework/guide/multiframework-overview.html"

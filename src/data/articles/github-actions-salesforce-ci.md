@@ -1,11 +1,25 @@
 ---
 title: "Continuous Integration for Salesforce with GitHub Actions"
 description: "Validate every pull request by deploying to a test org and running Apex tests, with a coverage gate script, test selection and gated production deploys."
-category: web-and-devops
+category: integrations-and-devops
 tags: [CI/CD, GitHub Actions, Salesforce CLI, DevOps]
 publishedAt: 2026-11-06
 updatedAt: 2026-11-26
 cover: /images/covers/github-actions-salesforce-ci.jpg
+contentType: tutorial
+outcome: "a pull-request pipeline that validates a deployment, runs tests and enforces a coverage gate"
+objectives:
+  - "Validate deployments and run tests on every pull request"
+  - "Keep quality rules in tested scripts instead of YAML, and select tests on pull requests"
+  - "Store org credentials as encrypted secrets and deploy to production only from main, with approval"
+prerequisites:
+  - text: "A simple Git workflow"
+    slug: git-workflow-salesforce-teams
+  - text: "Salesforce DX"
+    slug: salesforce-dx-scratch-orgs-and-packages
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce CLI Command Reference"
     url: "https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/"

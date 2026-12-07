@@ -1,11 +1,25 @@
 ---
 title: "Bulk API 2.0 Ingest: Load Millions of Records Step by Step"
 description: "Load large data sets with Bulk API 2.0: job lifecycle, CSV chunking, polling, failed-row retry and automation bypass, with tested Node code."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Bulk API, Integration, Data Loading, Intermediate]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/bulk-api-2-ingest-guide.jpg
+contentType: tutorial
+outcome: "a tested Node loader that creates, uploads, closes and polls a Bulk API 2.0 ingest job"
+objectives:
+  - "Run the job lifecycle: create, upload, close, poll, download"
+  - "Split large files, sort by parent and avoid parallel jobs on shared parents"
+  - "Fix and resubmit only the failed rows"
+prerequisites:
+  - text: "REST API from zero"
+    slug: rest-api-first-calls
+  - text: "Salesforce APIs map"
+    slug: salesforce-apis-map
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Bulk API and Bulk API 2.0 Limits and Allocations"
     url: "https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-bulkapi.html"

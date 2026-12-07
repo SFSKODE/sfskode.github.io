@@ -6,6 +6,18 @@ tags: [Prompt Builder, Agentforce, Prompt Engineering]
 publishedAt: 2026-11-02
 updatedAt: 2026-11-26
 cover: /images/covers/writing-agent-instructions.jpg
+contentType: pattern
+outcome: "an instruction block that follows a six-part pattern and is scored against test cases"
+objectives:
+  - "Use the six parts: role, scope, steps, data rules, format and refusals"
+  - "Pair positive and negative rules, and take facts from actions instead of guessing"
+  - "Treat instructions as code: version, review and test them across many cases"
+prerequisites:
+  - text: "Agentforce basics"
+    slug: agentforce-agent-actions-basics
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Prompt Builder and Einstein generative AI (Salesforce Developers)"
     url: "https://developer.salesforce.com/docs/einstein/genai/overview"

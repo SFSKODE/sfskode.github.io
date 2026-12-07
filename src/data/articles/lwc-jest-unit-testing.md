@@ -5,6 +5,18 @@ category: salesforce-development
 tags: [LWC, Jest, Testing, Intermediate]
 publishedAt: 2026-11-16
 updatedAt: 2026-11-26
+contentType: tutorial
+outcome: "Jest tests for a component with mocked Apex, wire adapters, events and child components"
+objectives:
+  - "Follow the pattern: create, append, act, wait, assert, clean up"
+  - "Mock Apex with jest.mock and drive wires with test adapters"
+  - "Dispatch base-component events yourself and cover loading, empty, error and event paths"
+prerequisites:
+  - text: "LWC lifecycle and the wire service"
+    slug: lwc-lifecycle-and-wire
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler]
 sources:
   - title: "Test Lightning Web Components (Jest)"
     url: "https://developer.salesforce.com/docs/platform/lwc/guide/testing.html"

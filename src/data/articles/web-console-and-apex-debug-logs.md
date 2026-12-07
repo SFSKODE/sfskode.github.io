@@ -6,6 +6,19 @@ tags: [Debugging, Web Console, Debug Logs, Apex, Tooling]
 publishedAt: 2026-11-26
 updatedAt: 2026-11-26
 cover: /images/covers/web-console-and-apex-debug-logs.jpg
+contentType: troubleshooting
+outcome: "a repeatable path from a symptom to the log line that explains it"
+objectives:
+  - "Set a trace flag and a debug level, and keep both narrow"
+  - "Read the queries, the exceptions and the limit summary first"
+  - "Recognise a query or DML in a loop, and guard the fix with a test"
+prerequisites:
+  - text: "Apex governor limits"
+    slug: apex-governor-limits-cheat-sheet
+release: "Winter '27"
+reviewLevel: verified
+reviewedOn: 2026-11-27
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Announcing General Availability of Web Console (Salesforce Developers Blog)"
     url: "https://developer.salesforce.com/blogs/2026/09/announcing-general-availability-web-console-your-modern-in-browser-ide"

@@ -7,6 +7,20 @@ publishedAt: 2026-11-12
 updatedAt: 2026-11-16
 cover: /images/covers/salesforce-microfrontends-ui-embedding.jpg
 featured: true
+contentType: tutorial
+outcome: "a host Lightning web component that embeds a guest web app and validates its events"
+objectives:
+  - "Separate what the host owns (Salesforce context and saves) from what the guest owns (its UI)"
+  - "Keep the contract between them small and test both sides in isolation"
+  - "Validate every guest event in the host, allow only the needed origin and use HTTPS in production"
+prerequisites:
+  - text: "Choosing between LWC, Multi-Framework and microfrontends"
+    slug: choosing-lwc-multiframework-microfrontends
+  - text: "LWC communication and data patterns"
+    slug: lwc-communication-and-data-patterns
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler]
 sources:
   - title: "Salesforce Microfrontends: Embed Web Apps in Lightning (Developers Blog, Oct 2026)"
     url: "https://developer.salesforce.com/blogs/2026/10/salesforce-microfrontends-embed-web-apps-in-lightning"

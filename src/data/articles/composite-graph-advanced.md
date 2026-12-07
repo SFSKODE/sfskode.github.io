@@ -1,11 +1,23 @@
 ---
 title: "Composite Graph API: Modelling Dependent Record Creation at Scale"
 description: "Submit many independent graphs of dependent records in one call: graph rules, sizing, a tested Node builder, per-graph retries and rollback behaviour."
-category: salesforce-development
+category: integrations-and-devops
 tags: [Composite API, REST API, Integration, Advanced]
 publishedAt: 2026-11-10
 updatedAt: 2026-11-26
 cover: /images/covers/composite-graph-advanced.jpg
+contentType: tutorial
+outcome: "a composite graph request that creates dependent records as one all-or-none unit"
+objectives:
+  - "Model dependent records as a graph with node references"
+  - "Keep graphs small (about 10 nodes) and chains shallow"
+  - "Check isSuccessful per graph and resend only the failures"
+prerequisites:
+  - text: "Composite API"
+    slug: composite-api-guide
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Using Composite Graphs"
     url: "https://developer.salesforce.com/docs/platform/api-rest/guide/resources-composite-graph-introduction.html"

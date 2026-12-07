@@ -6,6 +6,18 @@ tags: [React, TypeScript, Testing, Intermediate]
 publishedAt: 2026-11-11
 updatedAt: 2026-11-16
 cover: /images/covers/react-typescript-and-testing.jpg
+contentType: tutorial
+outcome: "typed components with Vitest and Testing Library tests for every UI state"
+objectives:
+  - "Derive types from schemas and use discriminated unions to rule out impossible states"
+  - "Query by role and label so tests resemble users"
+  - "Mock the network and test loading, success, empty and error states"
+prerequisites:
+  - text: "React from zero"
+    slug: react-fundamentals-zero-to-hero
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax]
 sources:
   - title: "React: Using TypeScript"
     url: "https://react.dev/learn/typescript"

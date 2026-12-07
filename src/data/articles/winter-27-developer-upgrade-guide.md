@@ -1,11 +1,24 @@
 ---
 title: "Winter '27 Developer Upgrade Guide: What Changed and How to Check Your Org"
 description: "API 68.0, heap limits, CLI token changes, SOAP login, Web Console, LWC expressions and Agent Script updates, plus a tested scanner that finds risky code."
-category: web-and-devops
+category: integrations-and-devops
 tags: [Release, Winter 27, API 68, Upgrade, CLI]
 publishedAt: 2026-11-26
 updatedAt: 2026-11-26
 cover: /images/covers/winter-27-developer-upgrade-guide.jpg
+contentType: release
+outcome: "a checklist of what Winter ’27 changes for developers and how to check your own org"
+objectives:
+  - "Update sourceApiVersion to 68.0 and test before raising class versions"
+  - "Fix CLI scripts that read secrets from org display"
+  - "Plan the move away from SOAP login(), and note the higher heap limits"
+prerequisites:
+  - text: "Preparing for each Salesforce release"
+    slug: preparing-for-salesforce-releases
+release: "Winter '27 (API 68.0)"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "The Salesforce Developer's Guide to the Winter '27 Release"
     url: "https://developer.salesforce.com/blogs/2026/10/developers-guide-to-the-winter-27-release"

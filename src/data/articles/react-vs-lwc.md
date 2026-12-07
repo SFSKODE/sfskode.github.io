@@ -7,6 +7,15 @@ publishedAt: 2026-11-03
 updatedAt: 2026-11-26
 cover: /images/covers/react-vs-lwc.jpg
 featured: true
+contentType: decision
+outcome: "a choice between React and Lightning Web Components for a Salesforce user interface"
+objectives:
+  - "Compare where each one lives, who the users are and how security works"
+  - "Choose by user location, audience, branding and security needs"
+  - "Recognise that with React, a backend is your security boundary"
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, lwc-compiler, node-tests]
 sources:
   - title: "React documentation"
     url: "https://react.dev/learn"

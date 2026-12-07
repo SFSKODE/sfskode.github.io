@@ -6,6 +6,18 @@ tags: [LWC, Multi-Framework, Microfrontends, React, Architecture, Advanced]
 publishedAt: 2026-11-12
 updatedAt: 2026-11-16
 cover: /images/covers/choosing-lwc-multiframework-microfrontends.jpg
+contentType: decision
+outcome: "a recorded choice between LWC, Multi-Framework, microfrontends and an external app"
+objectives:
+  - "Ask the placement, audience, reuse, packaging, skills and maturity questions"
+  - "Use the most native option that meets the need"
+  - "Write the decision as data, and pilot small before committing"
+prerequisites:
+  - text: "React vs Lightning Web Components"
+    slug: react-vs-lwc
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "Salesforce Microfrontends (Developers Blog)"
     url: "https://developer.salesforce.com/blogs/2026/10/salesforce-microfrontends-embed-web-apps-in-lightning"

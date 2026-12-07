@@ -1,11 +1,23 @@
 ---
 title: "OAuth for Salesforce Integrations: Flows and External Client Apps"
 description: "Pick the right OAuth flow, set up an External Client App, and build a tested token client for client credentials and JWT bearer."
-category: salesforce-development
+category: integrations-and-devops
 tags: [OAuth, Integration, Security, Intermediate]
 publishedAt: 2026-11-09
 updatedAt: 2026-11-26
 cover: /images/covers/oauth-flows-and-external-client-apps.jpg
+contentType: security
+outcome: "an OAuth flow chosen for who is acting, set up as an External Client App with least privilege"
+objectives:
+  - "Choose the flow by actor: a server, a person or a signed key"
+  - "Register the integration as an External Client App and run it as a least-privilege user"
+  - "Cache tokens, refresh before expiry and retry once on a 401"
+prerequisites:
+  - text: "REST API from zero"
+    slug: rest-api-first-calls
+reviewLevel: scanned
+reviewedOn: 2026-12-02
+codeChecks: [syntax, node-tests]
 sources:
   - title: "External Client Apps and Connected Apps (Mobile SDK guide)"
     url: "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/connected-apps.html"
